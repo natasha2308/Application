@@ -3,468 +3,253 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Natasha, Console</title>
-<meta name="description" content="Natasha, final-year B.Tech student, seeking backend business operations roles at fintechs.">
-
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<title>Natasha Bag, backend business operations</title>
+<meta name="description" content="Natasha Bag, final-year B.Tech student, seeking backend business operations roles at fintechs.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700&display=swap">
 <style>
-body{margin:0}
-/* Concept: a dark glass operations console. Deep blue-black ground, drifting aurora light in indigo and mint, panels of frosted glass with a rotating light edge. Mint means money in, amber means attention, indigo means action. */
-.root{--bg:#05070D;--ink:#EAF0FF;--mute:#8A95B2;--dim:#5A6482;--line:rgba(255,255,255,.08);--glass:rgba(255,255,255,.045);--ind:#7B7BFF;--indL:#A9A9FF;--mint:#37F0B2;--amb:#FFC46B}
-.mono{font-family:'JetBrains Mono',monospace}
-.cap{margin:0;font:500 11px/1.3 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-a:focus-visible,label:focus-within,.dt:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
-@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
-
-@keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(120px,80px) scale(1.15)}}
-@keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-140px,60px) scale(1.1)}}
-@keyframes drift3{0%,100%{transform:translate(0,0)}50%{transform:translate(90px,-120px)}}
-@keyframes spin{to{--a:360deg}}
-@keyframes up{from{opacity:0;transform:translateY(22px) scale(.985)}}
-@keyframes draw{from{stroke-dashoffset:1}}
-@keyframes fill{from{opacity:0}}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(55,240,178,.55)}100%{box-shadow:0 0 0 12px rgba(55,240,178,0)}}
-@keyframes orb{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.18);opacity:1}}
-@keyframes bar{from{transform:scaleX(0)}}
-@keyframes tick{from{transform:translateY(100%)}}
-@keyframes sheen{from{transform:translateX(-120%)}to{transform:translateX(220%)}}
-
-.root{position:relative;overflow:hidden;min-height:100%;background:var(--bg);color:var(--ink);font-family:'Sora',system-ui,sans-serif;font-size:15px;line-height:1.55}
-.aur{position:absolute;border-radius:50%;filter:blur(110px);pointer-events:none;will-change:transform}
-.aur.a{width:620px;height:620px;left:-120px;top:-160px;background:rgba(95,95,255,.34);animation:drift1 22s ease-in-out infinite}
-.aur.b{width:520px;height:520px;right:-100px;top:120px;background:rgba(40,230,170,.2);animation:drift2 26s ease-in-out infinite}
-.aur.c{width:560px;height:560px;left:30%;top:1100px;background:rgba(123,123,255,.24);animation:drift3 30s ease-in-out infinite}
-.grid-bg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(80% 55% at 50% 0%,#000,transparent 80%);mask-image:radial-gradient(80% 55% at 50% 0%,#000,transparent 80%)}
-
-.shell{position:relative;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;padding:24px;box-sizing:border-box}
-.glass{position:relative;box-sizing:border-box;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:22px;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 60px -40px rgba(0,0,0,.9)}
-.glass.edge::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--a),transparent 0 70%,rgba(169,169,255,.9) 82%,rgba(55,240,178,.9) 92%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 7s linear infinite;pointer-events:none;opacity:.7}
-
-.side{flex:0 0 250px;position:sticky;top:24px;display:flex;flex-direction:column;gap:28px;padding:26px 16px;min-height:calc(100vh - 48px);max-height:900px}
-@media (max-width:900px){.side{flex:1 1 100%;position:static;min-height:0}}
-.logo{display:flex;align-items:center;gap:12px;padding:0 10px;font-weight:600;font-size:18px;letter-spacing:-.02em}
-.mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--ind),var(--mint));color:#06101A;font-weight:700;font-size:16px}
-.ni{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;color:var(--mute);text-decoration:none;font-weight:500;transition:color .25s ease,background-color .25s ease,transform .25s ease}
-.ni:hover{color:var(--ink);background:rgba(255,255,255,.06);transform:translateX(4px)}
-.ni.on{color:var(--ink);background:linear-gradient(90deg,rgba(123,123,255,.3),rgba(123,123,255,.06));box-shadow:inset 0 0 0 1px rgba(169,169,255,.25)}
-.ni.on::after{content:"";position:absolute;left:-16px;top:50%;width:4px;height:22px;margin-top:-11px;border-radius:4px;background:var(--mint);box-shadow:0 0 14px var(--mint)}
-.ni svg{flex:0 0 18px}
-
-.main{flex:1 1 640px;min-width:0;display:flex;flex-direction:column;gap:20px}
-.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
-.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
-@media (max-width:1100px){.c3,.c4,.c5{grid-column:span 6}.c7,.c8{grid-column:span 12}}
-@media (max-width:700px){.c3,.c4,.c5,.c6,.c7,.c8{grid-column:span 12}}
-.pad{padding:26px;display:flex;flex-direction:column;gap:16px;animation:up .9s cubic-bezier(.2,.7,.1,1) backwards;min-width:0}
-.hd2{margin:0;font-weight:600;font-size:17px;letter-spacing:-.01em}
-
-/* top bar */
-.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px}
-.pill{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);text-decoration:none;font:500 14px/1 'Sora',sans-serif;transition:background-color .25s ease,border-color .25s ease,transform .25s ease}
-.pill:hover{background:rgba(255,255,255,.1);border-color:rgba(169,169,255,.5);transform:translateY(-2px)}
-.pill.on{background:linear-gradient(135deg,rgba(123,123,255,.45),rgba(123,123,255,.15));border-color:rgba(169,169,255,.5)}
-.live{width:8px;height:8px;border-radius:50%;background:var(--mint);animation:pulse 2s ease-out infinite}
-.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:99px;background:linear-gradient(135deg,var(--ind),#5C8CFF);color:#fff;text-decoration:none;font:600 14px/1 'Sora',sans-serif;box-shadow:0 14px 30px -12px rgba(123,123,255,.9);transition:transform .25s ease,box-shadow .25s ease}
-.cta:hover{transform:translateY(-3px);box-shadow:0 20px 40px -12px rgba(123,123,255,1)}
-.cta.mintb{background:linear-gradient(135deg,var(--mint),#4DD8FF);color:#04121B;box-shadow:0 14px 30px -12px rgba(55,240,178,.8)}
-.avatar{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:conic-gradient(from 200deg,var(--ind),var(--mint),var(--ind));color:#06101A;font-weight:700;font-size:14px}
-
-/* stat */
-.big{margin:0;font-weight:300;font-size:64px;line-height:1;letter-spacing:-.04em;overflow:hidden}
-.big span{display:inline-block;animation:tick .9s cubic-bezier(.2,.7,.1,1) .3s backwards}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.05);font:400 12px/1.2 'JetBrains Mono',monospace;color:var(--ink)}
-.good{color:var(--mint)}
-
-/* insight tile */
-.orb{position:relative;display:grid;place-items:center;height:130px;border-radius:18px;overflow:hidden;background:radial-gradient(70% 90% at 50% 100%,rgba(123,123,255,.5),transparent 70%),rgba(255,255,255,.03);border:1px solid var(--line)}
-.orb::before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(55,240,178,.55),transparent 65%);animation:orb 4s ease-in-out infinite;bottom:-70px}
-
-/* toolbox */
-.tabs{display:flex;flex-wrap:wrap;gap:8px}
-.tabs label{padding:8px 16px;border-radius:99px;border:1px solid var(--line);color:var(--mute);font:500 13px/1 'Sora',sans-serif;cursor:pointer;transition:all .25s ease}
-.tabs label:hover{color:var(--ink);border-color:rgba(169,169,255,.5)}
-.vh{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-#t-all:checked ~ .tabs label[for=t-all],#t-data:checked ~ .tabs label[for=t-data],#t-build:checked ~ .tabs label[for=t-build],#t-fin:checked ~ .tabs label[for=t-fin]{color:var(--ink);background:linear-gradient(135deg,rgba(123,123,255,.5),rgba(123,123,255,.18));border-color:rgba(169,169,255,.5)}
-#t-data:checked ~ .list .row:not(.data),#t-build:checked ~ .list .row:not(.build),#t-fin:checked ~ .list .row:not(.fin){display:none}
-.row{display:flex;align-items:center;gap:14px;padding:13px 4px;border-top:1px solid var(--line);animation:up .6s ease backwards;transition:background-color .25s ease,padding-left .3s ease}
-.row:hover{background:rgba(255,255,255,.04);padding-left:12px}
-.ico{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:11px;background:rgba(123,123,255,.16);border:1px solid rgba(169,169,255,.22);font:500 12px/1 'JetBrains Mono',monospace;color:var(--indL)}
-.row b{display:block;font-weight:600;font-size:15px}
-.row small{display:block;color:var(--mute);font:400 12px/1.3 'JetBrains Mono',monospace}
-.tag{margin-left:auto;font:500 11px/1 'JetBrains Mono',monospace;padding:6px 10px;border-radius:99px;white-space:nowrap}
-.tag.cert{color:var(--mint);background:rgba(55,240,178,.1)}
-.tag.course{color:var(--amb);background:rgba(255,196,107,.1)}
-
-/* projects */
-.pj{display:flex;flex-direction:column;gap:10px;min-width:0;padding:18px;border-radius:18px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:var(--ink);text-decoration:none;transition:transform .35s cubic-bezier(.2,.7,.1,1),border-color .3s ease,background-color .3s ease;overflow:hidden;position:relative}
-.pj::after{content:"";position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.08),transparent);transform:translateX(-120%)}
-.pj:hover{transform:translateY(-5px);border-color:rgba(55,240,178,.5);background:rgba(55,240,178,.05)}
-.pj:hover::after{animation:sheen .9s ease}
-.pjg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-@media (max-width:500px){.pjg{grid-template-columns:1fr}}
-.pj b{font-weight:600;font-size:16px;line-height:1.25}
-.pj p{margin:0;color:var(--mute);font-size:13px;line-height:1.5}
-.arr{position:absolute;right:16px;top:16px;color:var(--dim);transition:color .3s ease,transform .3s ease}
-.pj:hover .arr{color:var(--mint);transform:translate(3px,-3px)}
-
+:root{--ink:#F3EEF2;--mute:#A097A0;--dim:#6D646D;--pink:#E3B3DD;--mau:#B88AB3;--pos:#4ADE80;--amb:#E8B565;--bd:rgba(255,255,255,.08);--card:#0B0A0D;--f:'Urbanist',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font:500 14px/1.45 var(--f);-webkit-font-smoothing:antialiased;background:radial-gradient(900px 500px at 50% 0%,rgba(90,60,85,.35),transparent 70%),#050406;padding:28px}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.frame{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:210px minmax(0,1fr);gap:14px;padding:12px;border-radius:28px;background:linear-gradient(145deg,#4A4247 0%,#2C262B 42%,#1D191D 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 40px 80px -30px #000}
+.side{display:flex;flex-direction:column;gap:30px;padding:24px 16px;border-radius:20px;background:#070608;position:sticky;top:12px;align-self:start;min-height:calc(100vh - 80px)}
+.brand{display:flex;align-items:center;gap:10px;padding:0 6px;font-weight:600;font-size:16px}
+.logo{display:grid;place-items:center;width:24px;height:24px;border-radius:6px;background:var(--ink);color:#070608;font-weight:800;font-size:14px}
+.nav{display:flex;flex-direction:column;gap:6px}
+.nav a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;color:var(--ink);font-size:14px;transition:background-color .2s}
+.nav a:hover{background:rgba(255,255,255,.05)}
+.nav a.on{background:linear-gradient(90deg,#7A5F76 0%,#4A3748 55%,rgba(74,55,72,.15) 100%);font-weight:600}
+.sb{margin-top:auto;display:flex;flex-direction:column;gap:6px}
+.sb a{display:flex;align-items:center;gap:12px;padding:10px 14px;color:var(--ink);border-radius:12px}
+.sb a:hover{background:rgba(255,255,255,.05)}
+.main{display:flex;flex-direction:column;gap:14px;padding:14px 12px 12px;min-width:0}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+.top h1{margin:0;font-weight:500;font-size:26px;letter-spacing:-.01em}.top h1 span{color:var(--pink)}
+.top p{margin:2px 0 0;font-size:12px;color:var(--mute)}
+.pr{display:flex;align-items:center;gap:10px}
+.ib{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#0B0A0D;border:1px solid var(--bd);transition:border-color .2s}
+.ib:hover{border-color:var(--pink)}
+.av{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(145deg,#d6a7d0,#7a5a76);color:#150f14;font-weight:700;margin-left:6px}
+.who b{display:block;font-size:13px;font-weight:600}.who small{display:block;font-size:11px;color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;justify-content:space-between}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:99px;background:#09080B;border:1px solid var(--bd);font-weight:500;cursor:pointer;color:var(--ink);transition:background-color .2s,border-color .2s}
+.pill:hover{border-color:rgba(227,179,221,.5)}
+.pill.on{background:#2B2629}
+.ask{flex:1 1 280px;max-width:360px;justify-content:flex-start;color:var(--mute);padding:11px 20px;background:#2B2629;border-color:transparent}
+.ask:hover{color:var(--ink)}
+.card{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:20px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ct{margin:0;font-size:15px;font-weight:500;color:#E7E0E6}
+.sm{padding:7px 14px;font-size:12px}
+.row3{display:grid;grid-template-columns:1fr 1.05fr 1.05fr;gap:14px;align-items:stretch}
+.stack{display:flex;flex-direction:column;gap:14px;min-width:0}
+.stack .card{flex:1}
+@media(max-width:1100px){.row3{grid-template-columns:1fr 1fr}.stack{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.stack .card{flex:1 1 260px}}
+@media(max-width:700px){.row3{grid-template-columns:1fr}}
+.hold{background:linear-gradient(135deg,#2D282C 0%,#0D0C0E 62%)}
+.big{margin:0;font-size:36px;font-weight:600;letter-spacing:-.01em;line-height:1.1}
+.hold small{color:var(--mute);font-size:12px}
+.ins{text-align:center;align-items:center;justify-content:space-between;background:radial-gradient(75% 60% at 50% 105%,rgba(227,179,221,.5),transparent 70%),var(--card)}
+.ins p{margin:0;color:var(--mute);font-size:12px;max-width:24ch}
+.glow{display:inline-block;padding:10px 24px;border-radius:99px;background:linear-gradient(180deg,#C79BC1,#A87AA3);color:#fff;font-weight:600;font-size:13px;box-shadow:0 0 36px rgba(227,179,221,.5);transition:filter .2s}
+.glow:hover{filter:brightness(1.1)}
+/* watchlist */
+.wt{display:flex;gap:8px;flex-wrap:wrap}
+.wt button{font:500 12px var(--f);padding:7px 14px;border-radius:99px;background:none;border:1px solid rgba(255,255,255,.2);color:var(--ink);cursor:pointer}
+.wt button[aria-pressed=true]{background:#3B3239;border-color:transparent}
+.wr{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--bd)}
+.wr[hidden]{display:none}
+.wi{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:7px;background:#1C181C;color:var(--mute);font-size:10px;font-weight:700}
+.wr b{display:block;font-size:12px;font-weight:600}.wr small{display:block;font-size:10px;color:var(--dim)}
+.wr .r{margin-left:auto;text-align:right;font-size:12px;font-weight:600}
+.wr .r.g{color:var(--pos)}.wr .r.a{color:var(--amb)}
+/* mini tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1}
+.tile{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:14px;border:1px solid var(--bd);background:linear-gradient(160deg,#1D1A1D,#0E0D0F);transition:border-color .2s}
+.tile:hover{border-color:rgba(227,179,221,.5)}
+.tile b{font-size:14px;font-weight:700;line-height:1.2}
+.tile .g{font-size:10px;color:var(--pos);font-weight:600}
+.tile .lg{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#26212A;color:var(--pink);font-size:9px;font-weight:700}
+.tile .ft{margin-top:auto;display:flex;justify-content:space-between;font-size:10px;font-weight:600}
+.tile .ft span:last-child{color:var(--mute)}
 /* chart */
-.chartbox{position:relative;height:300px;margin-top:4px}
-.chartbox svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.gl{stroke:rgba(255,255,255,.07);stroke-width:1;vector-effect:non-scaling-stroke}
-.gp{opacity:0;pointer-events:none;transition:opacity .35s ease}
-.ln{fill:none;stroke:url(#lg);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1}
-.ar2{fill:url(#ag)}
-.dt{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--bg);border:2px solid var(--mint);cursor:pointer;opacity:0;pointer-events:none;transition:transform .2s ease,background-color .2s ease}
-.dt:hover,.dt:focus{transform:scale(1.5);background:var(--mint);z-index:4}
-.tip{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);padding:8px 12px;border-radius:10px;background:#0B1020;border:1px solid rgba(169,169,255,.4);font:400 12px/1.4 'JetBrains Mono',monospace;white-space:nowrap;color:var(--ink);opacity:0;visibility:hidden;transition:opacity .2s ease;pointer-events:none}
-.tip b{color:var(--mint);font-weight:500}
-.dt:hover .tip,.dt:focus .tip{opacity:1;visibility:visible}
-#r6:checked ~ .cw .chartbox .g6,#r8:checked ~ .cw .chartbox .g8,#r10:checked ~ .cw .chartbox .g10,#r12:checked ~ .cw .chartbox .g12{opacity:1;pointer-events:auto}
-#r6:checked ~ .cw .chartbox .dt.g6,#r8:checked ~ .cw .chartbox .dt.g8,#r10:checked ~ .cw .chartbox .dt.g10,#r12:checked ~ .cw .chartbox .dt.g12{opacity:1;pointer-events:auto}
-#r6:checked ~ .cw .chartbox .g6 .ln,#r8:checked ~ .cw .chartbox .g8 .ln,#r10:checked ~ .cw .chartbox .g10 .ln,#r12:checked ~ .cw .chartbox .g12 .ln{stroke-dashoffset:0;animation:draw 1.6s cubic-bezier(.4,.1,.2,1) backwards}
-#r6:checked ~ .cw .chartbox .g6 .ar2,#r8:checked ~ .cw .chartbox .g8 .ar2,#r10:checked ~ .cw .chartbox .g10 .ar2,#r12:checked ~ .cw .chartbox .g12 .ar2{animation:fill 1.8s ease backwards}
-.rates{display:flex;flex-wrap:wrap;gap:8px}
-.rates label{padding:8px 14px;border-radius:99px;border:1px solid var(--line);color:var(--mute);font:500 12px/1 'JetBrains Mono',monospace;cursor:pointer;transition:all .25s ease}
-.rates label:hover{color:var(--ink);border-color:rgba(169,169,255,.5)}
-#r6:checked ~ .head .rates label[for=r6],#r8:checked ~ .head .rates label[for=r8],#r10:checked ~ .head .rates label[for=r10],#r12:checked ~ .head .rates label[for=r12]{color:var(--ink);background:linear-gradient(135deg,rgba(123,123,255,.5),rgba(123,123,255,.18));border-color:rgba(169,169,255,.5)}
-.yl{position:absolute;left:0;font:400 11px/1 'JetBrains Mono',monospace;color:var(--dim)}
-.xl{display:flex;justify-content:space-between;margin-top:10px;font:400 11px/1 'JetBrains Mono',monospace;color:var(--dim)}
-
-/* experience */
-.tl{position:relative;display:flex;flex-direction:column;gap:20px;padding-left:26px}
-.tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--ind),var(--mint),transparent)}
-.ev{position:relative;animation:up .7s ease backwards}
-.ev::before{content:"";position:absolute;left:-26px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--mint);box-shadow:0 0 12px rgba(55,240,178,.6)}
-.ev b{display:block;font-weight:600;font-size:16px}
-.ev small{display:block;margin-top:2px;color:var(--mute);font-size:13px;line-height:1.5}
-.ev .cap{margin-bottom:4px}
-
-/* cert */
-.cr{padding:14px 0;border-top:1px solid var(--line)}
-.cr p{margin:0}
-.cr .mono{color:var(--mute);font-size:12px;line-height:1.6;margin-top:4px}
-
-.ln2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding:16px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;transition:color .25s ease,padding-left .3s ease}
-.ln2:hover{color:var(--mint);padding-left:8px}
-.ln2 .k{flex:0 0 84px;font:500 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
-.ln2 .v{flex:1 1 180px;min-width:0;font:500 14px/1.4 'JetBrains Mono',monospace;overflow-wrap:anywhere}
-.bento>.glass{display:flex;flex-direction:column}
-.bento>.glass>.pad{flex:1;height:auto!important}
-.pj .ico{align-self:flex-start;flex:none;width:42px;height:42px}
-.orb{height:96px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.cw{position:relative;padding-left:44px}
+.cb{position:relative;height:250px;cursor:crosshair;touch-action:none}
+.cb svg.c{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.yl{position:absolute;left:-44px;font-size:11px;color:var(--mute);transform:translateY(-50%)}
+.xl{display:flex;justify-content:space-between;margin-top:12px;font-size:11px;color:var(--mute)}
+.pt{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#F7D9F2;box-shadow:0 0 0 5px rgba(227,179,221,.28);pointer-events:none}
+.tt{position:absolute;min-width:150px;padding:12px 14px;border-radius:10px;background:#242024;border:1px solid var(--bd);pointer-events:none;font-size:10px;color:var(--mute);z-index:3}
+.tt div{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.tt b{font-size:14px;color:var(--ink);font-weight:700}
+.tt em{font-style:normal;font-size:10px;color:var(--pos);background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.3);padding:2px 7px;border-radius:6px}
+.note{margin:0;color:var(--dim);font-size:11px}
+/* extra cards */
+.g2{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+@media(max-width:900px){.g2{grid-template-columns:1fr}}
+.ar{display:grid;grid-template-columns:96px 1fr;gap:2px 16px;padding:13px 0;border-top:1px solid var(--bd)}
+.ar span{font-size:11px;color:var(--dim);padding-top:2px}.ar b{display:block;font-size:14px;font-weight:600}.ar small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+@media(max-width:560px){.ar{grid-template-columns:1fr}}
+.cr{padding:12px 0;border-top:1px solid var(--bd)}.cr b{font-size:13px}.cr p{margin:2px 0 0;color:var(--mute);font-size:12px}
+.cta{flex-direction:row;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;padding:30px;background:radial-gradient(60% 90% at 15% 120%,rgba(227,179,221,.4),transparent 70%),var(--card)}
+.cta h2{margin:0;font-size:clamp(24px,3vw,36px);font-weight:500;letter-spacing:-.02em;max-width:18ch;line-height:1.1}.cta p{margin:10px 0 0;color:var(--mute);max-width:40ch}
+.lk{display:flex;flex-direction:column;min-width:min(100%,300px)}.lk a{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--bd);font-size:13px}
+.lk a:hover b{color:var(--pink)}.lk span{color:var(--dim)}.lk b{font-weight:600;overflow-wrap:anywhere;text-align:right}
+@media(max-width:900px){body{padding:12px}.frame{grid-template-columns:1fr}.side{position:static;min-height:0;flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px}.nav{flex-direction:row;flex-wrap:wrap}.sb{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
 </style>
-
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+<symbol id="fold" viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/></symbol>
+<symbol id="tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></symbol>
+<symbol id="clk" viewBox="0 0 24 24"><path d="M12 6v6l4 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 5l9 8 9-8"/></symbol>
+<symbol id="gh" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+<symbol id="in" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+</defs></svg>
 
-
-
-<div class="root">
-<div class="aur a"></div><div class="aur b"></div><div class="aur c"></div><div class="grid-bg"></div>
-
-<div class="shell">
-
-<aside class="glass edge side">
-<a href="#overview" class="logo" style="color:inherit;text-decoration:none"><span class="mark">N</span>Natasha</a>
-<nav aria-label="Sections" style="display:flex;flex-direction:column;gap:6px">
-
-<a class="ni on" href="#overview"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"></path></svg>Overview</a>
-
-<a class="ni " href="#work"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"></path></svg>Projects</a>
-
-<a class="ni " href="#toolbox"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"></path></svg>Toolbox</a>
-
-<a class="ni " href="#timeline"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v6l4 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"></path></svg>Experience</a>
-
-<a class="ni " href="#contact"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM3 5l9 8 9-8"></path></svg>Contact</a>
-
+<div class="frame">
+<aside class="side">
+<a class="brand" href="#top"><span class="logo">N</span>Natasha Bag</a>
+<nav class="nav" aria-label="Sections">
+<a class="on" href="#top"><svg class="i"><use href="#grid"/></svg>Dashboard</a>
+<a href="#projects"><svg class="i"><use href="#fold"/></svg>Projects</a>
+<a href="#toolbox"><svg class="i"><use href="#tool"/></svg>Toolbox</a>
+<a href="#performance"><svg class="i"><use href="#clk"/></svg>Worked example</a>
+<a href="#experience"><svg class="i"><use href="#clk"/></svg>Experience</a>
 </nav>
-<div style="margin-top:auto;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:16px;border:1px solid var(--line);background:rgba(55,240,178,.06)">
-<p class="cap" style="display:flex;align-items:center;gap:10px;color:var(--mint)"><span class="live"></span>Available</p>
-<p style="margin:0;font-size:13px;color:var(--mute)">Full time from December 2026. Kolkata, with studies at KIIT in Bhubaneswar.</p>
+<div class="sb">
+<a href="https://github.com/natasha2308"><svg class="i"><use href="#gh"/></svg>GitHub</a>
+<a href="https://www.linkedin.com/in/natasha-bag-6038292a6"><svg class="i"><use href="#in"/></svg>LinkedIn</a>
 </div>
 </aside>
 
-<main class="main">
-
-<header id="overview" class="top" style="animation:up .8s ease backwards">
-<div>
-<h1 style="margin:0;font-weight:300;font-size:clamp(30px,3.4vw,46px);line-height:1.1;letter-spacing:-.035em">Welcome. I'm <span style="font-weight:600;background:linear-gradient(90deg,var(--indL),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent">Natasha</span></h1>
-<p style="margin:6px 0 0;color:var(--mute);font-size:14px">Backend business operations, for fintechs and teams that run on clean numbers.</p>
-</div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
-<a class="pill" href="https://github.com/natasha2308"><span class="live"></span>Projects</a>
-<a class="cta" href="mailto:natashabag2005@gmail.com">Email me</a>
-<span class="avatar" aria-hidden="true">NB</span>
+<main class="main" id="top">
+<header class="top">
+<div><h1>Welcome, <span>Natasha</span></h1><p>Here's an overview of my work and background</p></div>
+<div class="pr">
+<a class="ib" href="mailto:natashabag2005@gmail.com" aria-label="Email"><svg class="i"><use href="#mail"/></svg></a>
+<a class="ib" href="https://github.com/natasha2308" aria-label="GitHub"><svg class="i"><use href="#gh"/></svg></a>
+<span class="av" aria-hidden="true">NB</span>
+<div class="who"><b>Natasha Bag</b><small>natashabag2005@gmail.com</small></div>
 </div>
 </header>
 
-<div class="bento">
-
-<section class="glass edge c4"><div class="pad" style="animation-delay:.1s;height:100%">
-<p class="cap">Experience</p>
-<p class="big"><span>2</span></p>
-<p style="margin:0;color:var(--mute);font-size:14px">internships in operations-heavy teams</p>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:auto"><span class="chip">Tata Motors PV</span><span class="chip">Tata Steel Mining</span></div>
-</div></section>
-
-<section class="glass c4"><div class="pad" style="animation-delay:.2s;height:100%">
-<p class="cap">Built on my own</p>
-<p class="big"><span>3</span></p>
-<p style="margin:0;color:var(--mute);font-size:14px">projects, from inventory to onboarding</p>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:auto"><span class="chip"><i class="live" style="width:6px;height:6px"></i>Inventory</span><span class="chip">Onboarding</span><span class="chip">AI tutor</span></div>
-</div></section>
-
-<section class="glass c4"><div class="pad" style="animation-delay:.3s;height:100%">
-<p class="cap">Learning</p>
-<p class="big"><span>5</span></p>
-<p style="margin:0;color:var(--mute);font-size:14px">certificate providers, plus CCNA in progress</p>
-<div class="orb" style="margin-top:auto"><a class="cta mintb" href="#toolbox" style="position:relative;z-index:1">See the toolbox</a></div>
-</div></section>
-
-<section id="work" class="glass edge c12"><div class="pad" style="animation-delay:.2s">
-<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px"><h2 class="hd2" style="font-size:22px">Projects</h2><a class="pill" href="https://github.com/natasha2308">All on GitHub →</a></div>
-<div class="pjg" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
-
-<a class="pj" href="https://github.com/natasha2308">
-<svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg>
-<span class="ico">IM</span>
-<b>Inventory Management System</b>
-<p>A project I built on my own. Tracks stock in, stock out and what is running low.</p>
-<span class="chip" style="align-self:flex-start;margin-top:auto">Featured</span>
-</a>
-
-<a class="pj" href="https://github.com/natasha2308/Client-Onboarding-Requirements-Tracker">
-<svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg>
-<span class="ico">CO</span>
-<b>Client Onboarding and Requirements Tracker</b>
-<p>A project I built on my own. One place for a new client and what they asked for.</p>
-<span class="chip" style="align-self:flex-start;margin-top:auto">Featured</span>
-</a>
-
-<a class="pj" href="https://github.com/natasha2308">
-<svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg>
-<span class="ico">AI</span>
-<b>Personalised AI Tutoring Assistant</b>
-<p>A project I built on my own.</p>
-<span class="chip" style="align-self:flex-start;margin-top:auto">Built solo</span>
-</a>
-
+<div class="bar">
+<div class="pills"><a class="pill on" href="#projects">Projects</a><a class="pill" href="#toolbox">Toolbox</a><a class="pill" href="#experience">Experience</a></div>
+<a class="pill ask" href="mailto:natashabag2005@gmail.com"><svg class="i"><use href="#mail"/></svg>Email me anything</a>
 </div>
-</div></section>
 
-<section id="toolbox" class="glass c7" style="position:relative"><div class="pad" style="animation-delay:.2s">
-<input class="vh" type="radio" name="t" id="t-all" checked aria-label="All">
-<input class="vh" type="radio" name="t" id="t-data" aria-label="Data">
-<input class="vh" type="radio" name="t" id="t-build" aria-label="Build">
-<input class="vh" type="radio" name="t" id="t-fin" aria-label="Finance">
-<h2 class="hd2" style="font-size:22px">Toolbox</h2>
-<div class="tabs"><label for="t-all">All</label><label for="t-data">Data</label><label for="t-build">Build</label><label for="t-fin">Finance</label></div>
-<div class="list">
-
-<div class="row data" style="animation-delay:0.3s"><span class="ico">SQ</span><div><b>SQL</b><small>Scaler</small></div><span class="tag cert">Certificate</span></div>
-
-<div class="row data" style="animation-delay:0.37s"><span class="ico">Py</span><div><b>Python and data analysis</b><small>freeCodeCamp, IBM Data Science</small></div><span class="tag cert">Certificate</span></div>
-
-<div class="row data" style="animation-delay:0.44s"><span class="ico">ML</span><div><b>Machine learning</b><small>Scaler, freeCodeCamp</small></div><span class="tag cert">Certificate</span></div>
-
-<div class="row build" style="animation-delay:0.51s"><span class="ico">Re</span><div><b>React</b><small>Scaler</small></div><span class="tag cert">Certificate</span></div>
-
-<div class="row build" style="animation-delay:0.5800000000000001s"><span class="ico">API</span><div><b>Flask, FastAPI, Postman</b><small>Cursa</small></div><span class="tag cert">Certificate</span></div>
-
-<div class="row fin" style="animation-delay:0.65s"><span class="ico">BA</span><div><b>Business analytics</b><small>Coursera</small></div><span class="tag cert">Certificate</span></div>
-
-<div class="row fin" style="animation-delay:0.72s"><span class="ico">FM</span><div><b>Financial management</b><small>KIIT coursework</small></div><span class="tag course">Coursework</span></div>
-
-<div class="row fin" style="animation-delay:0.79s"><span class="ico">NPV</span><div><b>NPV, IRR, WACC, depreciation</b><small>Engineering Economics, KIIT</small></div><span class="tag course">Coursework</span></div>
-
+<div class="row3">
+<div class="stack">
+<section class="card hold">
+<div class="ch"><h2 class="ct">Internships</h2><span class="pill sm">2023 to 2027</span></div>
+<p class="big">2</p>
+<small>Tata Motors Passenger Vehicles and Tata Steel Mining</small>
+</section>
+<section class="card ins">
+<h2 class="ct">Numbers that hold up</h2>
+<p>Backend business operations for fintechs and teams that run on clean numbers.</p>
+<a class="glow" href="mailto:natashabag2005@gmail.com">Get in touch</a>
+</section>
 </div>
-</div></section>
 
-<section id="timeline" class="glass c5"><div class="pad" style="animation-delay:.3s">
-<h2 class="hd2" style="font-size:22px">Where I have worked and studied</h2>
-<div class="tl">
-
-<div class="ev" style="animation-delay:0.4s"><p class="cap">Internship</p><b>Tata Motors Passenger Vehicles, East Zone</b><small>Market share tracking and improvement. CRM data on passenger and electric vehicle retail funnels across dealers.</small></div>
-
-<div class="ev" style="animation-delay:0.52s"><p class="cap">Internship</p><b>Tata Steel Mining</b><small>Video analytics.</small></div>
-
-<div class="ev" style="animation-delay:0.64s"><p class="cap">Society</p><b>KZARSHION, KIIT fashion society</b><small>Organizing events and keeping organizers, members and partners in touch.</small></div>
-
-<div class="ev" style="animation-delay:0.76s"><p class="cap">2023 to 2027</p><b>KIIT University, Bhubaneswar</b><small>B.Tech, Electronics and Computer Science. Financial Management, Engineering Economics, Computer Networks.</small></div>
-
-<div class="ev" style="animation-delay:0.88s"><p class="cap">Earlier</p><b>Mahadevi Birla World Academy</b><small>School in Kolkata.</small></div>
-
+<section class="card" id="toolbox">
+<h2 class="ct">Toolbox</h2>
+<div class="wt" id="wt"><button aria-pressed="true" data-c="data">Data</button><button aria-pressed="false" data-c="build">Build</button><button aria-pressed="false" data-c="fin">Finance</button></div>
+<div id="wl">
+<div class="wr" data-c="data"><span class="wi">SQ</span><div><b>SQL</b><small>Scaler</small></div><span class="r g">Certificate</span></div>
+<div class="wr" data-c="data"><span class="wi">Py</span><div><b>Python and data analysis</b><small>freeCodeCamp, IBM Data Science</small></div><span class="r g">Certificate</span></div>
+<div class="wr" data-c="data"><span class="wi">ML</span><div><b>Machine learning</b><small>Scaler, freeCodeCamp</small></div><span class="r g">Certificate</span></div>
+<div class="wr" data-c="build" hidden><span class="wi">Re</span><div><b>React</b><small>Scaler</small></div><span class="r g">Certificate</span></div>
+<div class="wr" data-c="build" hidden><span class="wi">API</span><div><b>Flask, FastAPI, Postman</b><small>Cursa</small></div><span class="r g">Certificate</span></div>
+<div class="wr" data-c="fin" hidden><span class="wi">BA</span><div><b>Business analytics</b><small>Coursera</small></div><span class="r g">Certificate</span></div>
+<div class="wr" data-c="fin" hidden><span class="wi">FM</span><div><b>Financial management</b><small>KIIT coursework</small></div><span class="r a">Coursework</span></div>
+<div class="wr" data-c="fin" hidden><span class="wi">NPV</span><div><b>NPV, IRR, WACC, depreciation</b><small>Engineering Economics, KIIT</small></div><span class="r a">Coursework</span></div>
 </div>
-</div></section>
+</section>
 
-<section class="glass edge c12" style="position:relative"><div class="pad" style="animation-delay:.2s">
-<input class="vh" type="radio" name="r" id="r6" aria-label="6 percent">
-<input class="vh" type="radio" name="r" id="r8" aria-label="8 percent">
-<input class="vh" type="radio" name="r" id="r10" checked aria-label="10 percent">
-<input class="vh" type="radio" name="r" id="r12" aria-label="12 percent">
-<div class="head" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px">
-<div><p class="cap" style="margin-bottom:8px">Worked example, from my finance coursework</p><h2 class="hd2" style="font-size:22px">What 1,000 received later is worth today</h2></div>
-<div class="rates"><label for="r6">6%</label><label for="r8">8%</label><label for="r10">10%</label><label for="r12">12%</label></div>
+<section class="card" id="projects">
+<div class="ch"><h2 class="ct">My Projects</h2><div class="pr"><a class="pill sm" href="https://github.com/natasha2308">See all</a><a class="ib" style="width:30px;height:30px" href="https://github.com/natasha2308" aria-label="All projects on GitHub"><svg class="i" style="width:13px;height:13px"><use href="#arr"/></svg></a></div></div>
+<div class="tiles">
+<a class="tile" href="https://github.com/natasha2308"><b>Inventory Management System</b><span class="g">Featured</span><span class="lg">IM</span><div class="ft"><span>INV</span><span>Built solo</span></div></a>
+<a class="tile" href="https://github.com/natasha2308/Client-Onboarding-Requirements-Tracker"><b>Client Onboarding Tracker</b><span class="g">Featured</span><span class="lg">CO</span><div class="ft"><span>ONB</span><span>Built solo</span></div></a>
+<a class="tile" href="https://github.com/natasha2308"><b>AI Tutoring Assistant</b><span class="g">Built solo</span><span class="lg">AI</span><div class="ft"><span>TUT</span><span>Built solo</span></div></a>
+<a class="tile" href="https://github.com/natasha2308"><b>More on GitHub</b><span class="g">All projects</span><span class="lg"><svg class="i" style="width:12px;height:12px"><use href="#arr"/></svg></span><div class="ft"><span>GIT</span><span>Open</span></div></a>
 </div>
-<div class="cw" style="position:relative;padding-left:44px">
-<div class="chartbox">
-<svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
-<defs>
-<linearGradient id="lg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#A9A9FF"></stop><stop offset="1" stop-color="#37F0B2"></stop></linearGradient>
-<linearGradient id="ag" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7B7BFF" stop-opacity=".45"></stop><stop offset="1" stop-color="#7B7BFF" stop-opacity="0"></stop></linearGradient>
-</defs>
-<line class="gl" x1="0" y1="20" x2="1000" y2="20"></line><line class="gl" x1="0" y1="85" x2="1000" y2="85"></line><line class="gl" x1="0" y1="150" x2="1000" y2="150"></line><line class="gl" x1="0" y1="215" x2="1000" y2="215"></line><line class="gl" x1="0" y1="280" x2="1000" y2="280"></line>
-
-<g class="gp g6"><path class="ar2" d="M0.0 20.0 L25.0 23.8 L50.0 27.5 L75.0 31.1 L100.0 34.7 L125.0 38.3 L150.0 41.8 L175.0 45.2 L200.0 48.6 L225.0 51.9 L250.0 55.2 L275.0 58.5 L300.0 61.7 L325.0 64.9 L350.0 68.0 L375.0 71.0 L400.0 74.1 L425.0 77.0 L450.0 80.0 L475.0 82.9 L500.0 85.7 L525.0 88.5 L550.0 91.3 L575.0 94.0 L600.0 96.7 L625.0 99.4 L650.0 102.0 L675.0 104.5 L700.0 107.1 L725.0 109.6 L750.0 112.1 L775.0 114.5 L800.0 116.9 L825.0 119.2 L850.0 121.6 L875.0 123.8 L900.0 126.1 L925.0 128.3 L950.0 130.5 L975.0 132.7 L1000.0 134.8 L1000 280 L0 280 Z"></path><path class="ln" pathLength="1" d="M0.0 20.0 L25.0 23.8 L50.0 27.5 L75.0 31.1 L100.0 34.7 L125.0 38.3 L150.0 41.8 L175.0 45.2 L200.0 48.6 L225.0 51.9 L250.0 55.2 L275.0 58.5 L300.0 61.7 L325.0 64.9 L350.0 68.0 L375.0 71.0 L400.0 74.1 L425.0 77.0 L450.0 80.0 L475.0 82.9 L500.0 85.7 L525.0 88.5 L550.0 91.3 L575.0 94.0 L600.0 96.7 L625.0 99.4 L650.0 102.0 L675.0 104.5 L700.0 107.1 L725.0 109.6 L750.0 112.1 L775.0 114.5 L800.0 116.9 L825.0 119.2 L850.0 121.6 L875.0 123.8 L900.0 126.1 L925.0 128.3 L950.0 130.5 L975.0 132.7 L1000.0 134.8"></path></g>
-
-<g class="gp g8"><path class="ar2" d="M0.0 20.0 L25.0 25.0 L50.0 29.8 L75.0 34.6 L100.0 39.3 L125.0 43.8 L150.0 48.3 L175.0 52.8 L200.0 57.1 L225.0 61.3 L250.0 65.5 L275.0 69.6 L300.0 73.6 L325.0 77.5 L350.0 81.4 L375.0 85.2 L400.0 88.9 L425.0 92.5 L450.0 96.1 L475.0 99.6 L500.0 103.0 L525.0 106.4 L550.0 109.7 L575.0 113.0 L600.0 116.2 L625.0 119.3 L650.0 122.3 L675.0 125.3 L700.0 128.3 L725.0 131.2 L750.0 134.0 L775.0 136.8 L800.0 139.5 L825.0 142.2 L850.0 144.8 L875.0 147.4 L900.0 149.9 L925.0 152.4 L950.0 154.8 L975.0 157.2 L1000.0 159.6 L1000 280 L0 280 Z"></path><path class="ln" pathLength="1" d="M0.0 20.0 L25.0 25.0 L50.0 29.8 L75.0 34.6 L100.0 39.3 L125.0 43.8 L150.0 48.3 L175.0 52.8 L200.0 57.1 L225.0 61.3 L250.0 65.5 L275.0 69.6 L300.0 73.6 L325.0 77.5 L350.0 81.4 L375.0 85.2 L400.0 88.9 L425.0 92.5 L450.0 96.1 L475.0 99.6 L500.0 103.0 L525.0 106.4 L550.0 109.7 L575.0 113.0 L600.0 116.2 L625.0 119.3 L650.0 122.3 L675.0 125.3 L700.0 128.3 L725.0 131.2 L750.0 134.0 L775.0 136.8 L800.0 139.5 L825.0 142.2 L850.0 144.8 L875.0 147.4 L900.0 149.9 L925.0 152.4 L950.0 154.8 L975.0 157.2 L1000.0 159.6"></path></g>
-
-<g class="gp g10"><path class="ar2" d="M0.0 20.0 L25.0 26.1 L50.0 32.1 L75.0 37.9 L100.0 43.6 L125.0 49.2 L150.0 54.6 L175.0 59.9 L200.0 65.1 L225.0 70.2 L250.0 75.1 L275.0 79.9 L300.0 84.7 L325.0 89.3 L350.0 93.7 L375.0 98.1 L400.0 102.4 L425.0 106.6 L450.0 110.7 L475.0 114.7 L500.0 118.6 L525.0 122.4 L550.0 126.1 L575.0 129.7 L600.0 133.2 L625.0 136.7 L650.0 140.1 L675.0 143.4 L700.0 146.6 L725.0 149.7 L750.0 152.8 L775.0 155.8 L800.0 158.7 L825.0 161.6 L850.0 164.4 L875.0 167.1 L900.0 169.7 L925.0 172.3 L950.0 174.9 L975.0 177.3 L1000.0 179.8 L1000 280 L0 280 Z"></path><path class="ln" pathLength="1" d="M0.0 20.0 L25.0 26.1 L50.0 32.1 L75.0 37.9 L100.0 43.6 L125.0 49.2 L150.0 54.6 L175.0 59.9 L200.0 65.1 L225.0 70.2 L250.0 75.1 L275.0 79.9 L300.0 84.7 L325.0 89.3 L350.0 93.7 L375.0 98.1 L400.0 102.4 L425.0 106.6 L450.0 110.7 L475.0 114.7 L500.0 118.6 L525.0 122.4 L550.0 126.1 L575.0 129.7 L600.0 133.2 L625.0 136.7 L650.0 140.1 L675.0 143.4 L700.0 146.6 L725.0 149.7 L750.0 152.8 L775.0 155.8 L800.0 158.7 L825.0 161.6 L850.0 164.4 L875.0 167.1 L900.0 169.7 L925.0 172.3 L950.0 174.9 L975.0 177.3 L1000.0 179.8"></path></g>
-
-<g class="gp g12"><path class="ar2" d="M0.0 20.0 L25.0 27.3 L50.0 34.3 L75.0 41.2 L100.0 47.9 L125.0 54.3 L150.0 60.6 L175.0 66.8 L200.0 72.7 L225.0 78.5 L250.0 84.1 L275.0 89.6 L300.0 94.9 L325.0 100.1 L350.0 105.1 L375.0 110.0 L400.0 114.8 L425.0 119.4 L450.0 123.9 L475.0 128.2 L500.0 132.5 L525.0 136.6 L550.0 140.6 L575.0 144.5 L600.0 148.3 L625.0 152.0 L650.0 155.5 L675.0 159.0 L700.0 162.4 L725.0 165.7 L750.0 168.9 L775.0 172.0 L800.0 175.0 L825.0 177.9 L850.0 180.8 L875.0 183.5 L900.0 186.2 L925.0 188.9 L950.0 191.4 L975.0 193.9 L1000.0 196.3 L1000 280 L0 280 Z"></path><path class="ln" pathLength="1" d="M0.0 20.0 L25.0 27.3 L50.0 34.3 L75.0 41.2 L100.0 47.9 L125.0 54.3 L150.0 60.6 L175.0 66.8 L200.0 72.7 L225.0 78.5 L250.0 84.1 L275.0 89.6 L300.0 94.9 L325.0 100.1 L350.0 105.1 L375.0 110.0 L400.0 114.8 L425.0 119.4 L450.0 123.9 L475.0 128.2 L500.0 132.5 L525.0 136.6 L550.0 140.6 L575.0 144.5 L600.0 148.3 L625.0 152.0 L650.0 155.5 L675.0 159.0 L700.0 162.4 L725.0 165.7 L750.0 168.9 L775.0 172.0 L800.0 175.0 L825.0 177.9 L850.0 180.8 L875.0 183.5 L900.0 186.2 L925.0 188.9 L950.0 191.4 L975.0 193.9 L1000.0 196.3"></path></g>
-
-</svg>
-<span class="yl" style="left:-44px;top:3.3%">1,000</span><span class="yl" style="left:-44px;top:26%">750</span><span class="yl" style="left:-44px;top:48%">500</span><span class="yl" style="left:-44px;top:70%">250</span><span class="yl" style="left:-44px;top:92%">0</span>
-
-<span class="dt g6" tabindex="0" style="left:0%;top:6.67%" aria-label="Today at 6 percent: 1000.00"><span class="tip">Today <b>1000.00</b></span></span>
-
-<span class="dt g6" tabindex="0" style="left:10%;top:11.57%" aria-label="Year 1 at 6 percent: 943.40"><span class="tip">Year 1 <b>943.40</b></span></span>
-
-<span class="dt g6" tabindex="0" style="left:20%;top:16.20%" aria-label="Year 2 at 6 percent: 890.00"><span class="tip">Year 2 <b>890.00</b></span></span>
-
-<span class="dt g6" tabindex="0" style="left:30%;top:20.57%" aria-label="Year 3 at 6 percent: 839.62"><span class="tip">Year 3 <b>839.62</b></span></span>
-
-<span class="dt g6" tabindex="0" style="left:40%;top:24.69%" aria-label="Year 4 at 6 percent: 792.09"><span class="tip">Year 4 <b>792.09</b></span></span>
-
-<span class="dt g6" tabindex="0" style="left:50%;top:28.57%" aria-label="Year 5 at 6 percent: 747.26"><span class="tip">Year 5 <b>747.26</b></span></span>
-
-<span class="dt g6" tabindex="0" style="left:60%;top:32.24%" aria-label="Year 6 at 6 percent: 704.96"><span class="tip">Year 6 <b>704.96</b></span></span>
-
-<span class="dt g6" tabindex="0" style="left:70%;top:35.70%" aria-label="Year 7 at 6 percent: 665.06"><span class="tip">Year 7 <b>665.06</b></span></span>
-
-<span class="dt g6" tabindex="0" style="left:80%;top:38.96%" aria-label="Year 8 at 6 percent: 627.41"><span class="tip">Year 8 <b>627.41</b></span></span>
-
-<span class="dt g6" tabindex="0" style="left:90%;top:42.04%" aria-label="Year 9 at 6 percent: 591.90"><span class="tip">Year 9 <b>591.90</b></span></span>
-
-<span class="dt g6" tabindex="0" style="left:100%;top:44.94%" aria-label="Year 10 at 6 percent: 558.39"><span class="tip">Year 10 <b>558.39</b></span></span>
-
-<span class="dt g8" tabindex="0" style="left:0%;top:6.67%" aria-label="Today at 8 percent: 1000.00"><span class="tip">Today <b>1000.00</b></span></span>
-
-<span class="dt g8" tabindex="0" style="left:10%;top:13.09%" aria-label="Year 1 at 8 percent: 925.93"><span class="tip">Year 1 <b>925.93</b></span></span>
-
-<span class="dt g8" tabindex="0" style="left:20%;top:19.03%" aria-label="Year 2 at 8 percent: 857.34"><span class="tip">Year 2 <b>857.34</b></span></span>
-
-<span class="dt g8" tabindex="0" style="left:30%;top:24.53%" aria-label="Year 3 at 8 percent: 793.83"><span class="tip">Year 3 <b>793.83</b></span></span>
-
-<span class="dt g8" tabindex="0" style="left:40%;top:29.63%" aria-label="Year 4 at 8 percent: 735.03"><span class="tip">Year 4 <b>735.03</b></span></span>
-
-<span class="dt g8" tabindex="0" style="left:50%;top:34.35%" aria-label="Year 5 at 8 percent: 680.58"><span class="tip">Year 5 <b>680.58</b></span></span>
-
-<span class="dt g8" tabindex="0" style="left:60%;top:38.72%" aria-label="Year 6 at 8 percent: 630.17"><span class="tip">Year 6 <b>630.17</b></span></span>
-
-<span class="dt g8" tabindex="0" style="left:70%;top:42.76%" aria-label="Year 7 at 8 percent: 583.49"><span class="tip">Year 7 <b>583.49</b></span></span>
-
-<span class="dt g8" tabindex="0" style="left:80%;top:46.51%" aria-label="Year 8 at 8 percent: 540.27"><span class="tip">Year 8 <b>540.27</b></span></span>
-
-<span class="dt g8" tabindex="0" style="left:90%;top:49.98%" aria-label="Year 9 at 8 percent: 500.25"><span class="tip">Year 9 <b>500.25</b></span></span>
-
-<span class="dt g8" tabindex="0" style="left:100%;top:53.19%" aria-label="Year 10 at 8 percent: 463.19"><span class="tip">Year 10 <b>463.19</b></span></span>
-
-<span class="dt g10" tabindex="0" style="left:0%;top:6.67%" aria-label="Today at 10 percent: 1000.00"><span class="tip">Today <b>1000.00</b></span></span>
-
-<span class="dt g10" tabindex="0" style="left:10%;top:14.55%" aria-label="Year 1 at 10 percent: 909.09"><span class="tip">Year 1 <b>909.09</b></span></span>
-
-<span class="dt g10" tabindex="0" style="left:20%;top:21.71%" aria-label="Year 2 at 10 percent: 826.45"><span class="tip">Year 2 <b>826.45</b></span></span>
-
-<span class="dt g10" tabindex="0" style="left:30%;top:28.22%" aria-label="Year 3 at 10 percent: 751.31"><span class="tip">Year 3 <b>751.31</b></span></span>
-
-<span class="dt g10" tabindex="0" style="left:40%;top:34.14%" aria-label="Year 4 at 10 percent: 683.01"><span class="tip">Year 4 <b>683.01</b></span></span>
-
-<span class="dt g10" tabindex="0" style="left:50%;top:39.52%" aria-label="Year 5 at 10 percent: 620.92"><span class="tip">Year 5 <b>620.92</b></span></span>
-
-<span class="dt g10" tabindex="0" style="left:60%;top:44.41%" aria-label="Year 6 at 10 percent: 564.47"><span class="tip">Year 6 <b>564.47</b></span></span>
-
-<span class="dt g10" tabindex="0" style="left:70%;top:48.86%" aria-label="Year 7 at 10 percent: 513.16"><span class="tip">Year 7 <b>513.16</b></span></span>
-
-<span class="dt g10" tabindex="0" style="left:80%;top:52.90%" aria-label="Year 8 at 10 percent: 466.51"><span class="tip">Year 8 <b>466.51</b></span></span>
-
-<span class="dt g10" tabindex="0" style="left:90%;top:56.58%" aria-label="Year 9 at 10 percent: 424.10"><span class="tip">Year 9 <b>424.10</b></span></span>
-
-<span class="dt g10" tabindex="0" style="left:100%;top:59.92%" aria-label="Year 10 at 10 percent: 385.54"><span class="tip">Year 10 <b>385.54</b></span></span>
-
-<span class="dt g12" tabindex="0" style="left:0%;top:6.67%" aria-label="Today at 12 percent: 1000.00"><span class="tip">Today <b>1000.00</b></span></span>
-
-<span class="dt g12" tabindex="0" style="left:10%;top:15.95%" aria-label="Year 1 at 12 percent: 892.86"><span class="tip">Year 1 <b>892.86</b></span></span>
-
-<span class="dt g12" tabindex="0" style="left:20%;top:24.24%" aria-label="Year 2 at 12 percent: 797.19"><span class="tip">Year 2 <b>797.19</b></span></span>
-
-<span class="dt g12" tabindex="0" style="left:30%;top:31.65%" aria-label="Year 3 at 12 percent: 711.78"><span class="tip">Year 3 <b>711.78</b></span></span>
-
-<span class="dt g12" tabindex="0" style="left:40%;top:38.26%" aria-label="Year 4 at 12 percent: 635.52"><span class="tip">Year 4 <b>635.52</b></span></span>
-
-<span class="dt g12" tabindex="0" style="left:50%;top:44.16%" aria-label="Year 5 at 12 percent: 567.43"><span class="tip">Year 5 <b>567.43</b></span></span>
-
-<span class="dt g12" tabindex="0" style="left:60%;top:49.43%" aria-label="Year 6 at 12 percent: 506.63"><span class="tip">Year 6 <b>506.63</b></span></span>
-
-<span class="dt g12" tabindex="0" style="left:70%;top:54.13%" aria-label="Year 7 at 12 percent: 452.35"><span class="tip">Year 7 <b>452.35</b></span></span>
-
-<span class="dt g12" tabindex="0" style="left:80%;top:58.33%" aria-label="Year 8 at 12 percent: 403.88"><span class="tip">Year 8 <b>403.88</b></span></span>
-
-<span class="dt g12" tabindex="0" style="left:90%;top:62.08%" aria-label="Year 9 at 12 percent: 360.61"><span class="tip">Year 9 <b>360.61</b></span></span>
-
-<span class="dt g12" tabindex="0" style="left:100%;top:65.43%" aria-label="Year 10 at 12 percent: 321.97"><span class="tip">Year 10 <b>321.97</b></span></span>
-
+</section>
 </div>
-<div class="xl"><span>Today</span><span>Year 2</span><span>Year 4</span><span>Year 6</span><span>Year 8</span><span>Year 10</span></div>
+
+<section class="card" id="performance">
+<div class="ch" style="flex-wrap:wrap"><h2 class="ct">What 1,000 received later is worth today</h2>
+<div class="pills" id="seg" role="group" aria-label="Discount rate"><button class="pill sm" data-r="6" aria-pressed="false">6%</button><button class="pill sm" data-r="8" aria-pressed="false">8%</button><button class="pill sm on" data-r="10" aria-pressed="true">10%</button><button class="pill sm" data-r="12" aria-pressed="false">12%</button></div></div>
+<div class="cw"><div class="cb" id="cb">
+<svg class="c" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ag" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#B88AB3" stop-opacity=".5"/><stop offset="1" stop-color="#B88AB3" stop-opacity="0"/></linearGradient></defs>
+<g stroke="rgba(255,255,255,.06)" vector-effect="non-scaling-stroke"><line x1="0" x2="1000" y1="20" y2="20"/><line x1="0" x2="1000" y1="85" y2="85"/><line x1="0" x2="1000" y1="150" y2="150"/><line x1="0" x2="1000" y1="215" y2="215"/><line x1="0" x2="1000" y1="280" y2="280"/></g>
+<path id="ar" fill="url(#ag)"/><path id="ln" fill="none" stroke="#A98BA5" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+<line id="vl" y1="0" y2="280" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/></svg>
+<span class="yl" style="top:6.7%">1,000</span><span class="yl" style="top:28.3%">750</span><span class="yl" style="top:50%">500</span><span class="yl" style="top:71.7%">250</span><span class="yl" style="top:93.3%">0</span>
+<span class="pt" id="pt"></span><div class="tt" id="tt"></div>
 </div>
-<p style="margin:0;color:var(--mute);font-size:13px;max-width:70ch">Each point is 1,000 paid in that year, discounted back to today: PV = 1,000 / (1 + r)ᵗ. Pick a rate to see how quickly the same cash loses value. Hover a point for the number.</p>
-</div></section>
+<div class="xl"><span>Today</span><span>Yr 1</span><span>Yr 2</span><span>Yr 3</span><span>Yr 4</span><span>Yr 5</span><span>Yr 6</span><span>Yr 7</span><span>Yr 8</span><span>Yr 9</span><span>Yr 10</span></div></div>
+<p class="note">From my finance coursework: PV = 1,000 / (1 + r)ᵗ. The badge shows how much of the 1,000 is left. A worked example, not market data.</p>
+</section>
 
-<section class="glass c5"><div class="pad" style="animation-delay:.2s">
-<h2 class="hd2" style="font-size:22px">Certificates</h2>
-<div>
-
-<div class="cr"><p><b style="font-weight:600">Scaler</b></p><p class="mono" style="white-space:pre-line">Frontend (React JS)
-SQL
-Supervised and Unsupervised Machine Learning
-Deep Learning</p></div>
-
-<div class="cr"><p><b style="font-weight:600">freeCodeCamp</b></p><p class="mono" style="white-space:pre-line">Responsive Web Design
-JavaScript Algorithms and Data Structures
-Data Analysis with Python
-Machine Learning with Python</p></div>
-
-<div class="cr"><p><b style="font-weight:600">IBM, Coursera</b></p><p class="mono" style="white-space:pre-line">Data Science
-Business Analytics (Coursera)</p></div>
-
-<div class="cr"><p><b style="font-weight:600">Cursa</b></p><p class="mono" style="white-space:pre-line">Flask with Python
-Postman
-Python FastAPI</p></div>
-
+<div class="g2" id="experience">
+<section class="card">
+<h2 class="ct">Where I have worked and studied</h2>
+<div class="ar" style="border-top:0;padding-top:0"><span>Internship</span><div><b>Tata Motors Passenger Vehicles, East Zone</b><small>Market share tracking and improvement. CRM data on passenger and electric vehicle retail funnels across dealers.</small></div></div>
+<div class="ar"><span>Internship</span><div><b>Tata Steel Mining</b><small>Video analytics.</small></div></div>
+<div class="ar"><span>Society</span><div><b>KZARSHION, KIIT fashion society</b><small>Organizing events and keeping organizers, members and partners in touch.</small></div></div>
+<div class="ar"><span>2023 to 2027</span><div><b>KIIT University, Bhubaneswar</b><small>B.Tech, Electronics and Computer Science. Financial Management, Engineering Economics, Computer Networks.</small></div></div>
+<div class="ar"><span>Earlier</span><div><b>Mahadevi Birla World Academy</b><small>School in Kolkata.</small></div></div>
+</section>
+<section class="card">
+<h2 class="ct">Certificates</h2>
+<div class="cr" style="border-top:0;padding-top:0"><b>Scaler</b><p>Frontend (React JS), SQL, Supervised and Unsupervised Machine Learning, Deep Learning</p></div>
+<div class="cr"><b>freeCodeCamp</b><p>Responsive Web Design, JavaScript Algorithms and Data Structures, Data Analysis with Python, Machine Learning with Python</p></div>
+<div class="cr"><b>IBM, Coursera</b><p>Data Science, Business Analytics</p></div>
+<div class="cr"><b>Cursa</b><p>Flask with Python, Postman, Python FastAPI</p></div>
+<div class="cr"><b>In progress</b><p>CCNA</p></div>
+</section>
 </div>
-</div></section>
 
-<section id="contact" class="glass edge c7"><div class="pad" style="animation-delay:.3s;height:100%;justify-content:space-between;gap:28px;padding:36px">
-<div>
-<p class="cap" style="color:var(--mint);margin-bottom:14px">Contact</p>
-<h2 style="margin:0;font-weight:300;font-size:clamp(32px,3.6vw,50px);line-height:1.08;letter-spacing:-.035em;text-wrap:balance">Open to full-time roles from <span style="font-weight:600;background:linear-gradient(90deg,var(--indL),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent">December 2026</span></h2>
-<p style="margin:18px 0 0;max-width:48ch;color:var(--mute)">If your team needs someone who checks the numbers twice, write to me.</p>
-</div>
-<div>
-<a class="ln2" href="mailto:natashabag2005@gmail.com"><span class="k">Email</span><span class="v">natashabag2005@gmail.com</span></a>
-<a class="ln2" href="https://github.com/natasha2308"><span class="k">Projects</span><span class="v">github.com/natasha2308</span></a>
-<a class="ln2" href="https://www.linkedin.com/in/natasha-bag-6038292a6" style="border-bottom:1px solid var(--line)"><span class="k">LinkedIn</span><span class="v">linkedin.com/in/natasha-bag-6038292a6</span></a>
-</div>
-</div></section>
-
-</div>
-<p class="mono" style="margin:4px 4px 0;font-size:12px;color:var(--dim)">B.Tech, Electronics and Computer Science, KIIT University, Bhubaneswar, 2023 to 2027. The chart is a worked example, not market data.</p>
+<section class="card cta" id="contact">
+<div><h2>Open to full-time roles from December 2026.</h2><p>If your team needs someone who checks the numbers twice, write to me. Kolkata, with studies at KIIT in Bhubaneswar.</p></div>
+<div class="lk"><a href="mailto:natashabag2005@gmail.com"><span>Email</span><b>natashabag2005@gmail.com</b></a><a href="https://github.com/natasha2308"><span>GitHub</span><b>github.com/natasha2308</b></a><a href="https://www.linkedin.com/in/natasha-bag-6038292a6" style="border-bottom:1px solid var(--bd)"><span>LinkedIn</span><b>natasha-bag-6038292a6</b></a></div>
+</section>
 </main>
-
-</div>
 </div>
 
+<script>
+(function(){
+var wt=document.getElementById('wt');
+function filt(c){document.querySelectorAll('#wl .wr').forEach(function(r){r.hidden=r.dataset.c!==c})}
+wt.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;wt.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});filt(b.dataset.c)});
+var links=[].slice.call(document.querySelectorAll('.nav a')),
+io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-35% 0px -55% 0px'});
+['top','projects','toolbox','performance','experience'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
+var rate=10,yr=6,cb=document.getElementById('cb'),pt=document.getElementById('pt'),tt=document.getElementById('tt'),vl=document.getElementById('vl');
+var pv=function(t){return 1000/Math.pow(1+rate/100,t)},Y=function(v){return 20+(1-v/1000)*260};
+function draw(){var d='';for(var i=0;i<=40;i++)d+=(i?'L':'M')+(i*25)+' '+Y(pv(i/4)).toFixed(1);
+document.getElementById('ln').setAttribute('d',d);document.getElementById('ar').setAttribute('d',d+'L1000 280L0 280Z');mark(yr)}
+function mark(t){yr=t;var v=pv(t),yp=Y(v)/3,lab=t?'Year '+t:'Today';
+pt.style.left=t*10+'%';pt.style.top=yp+'%';vl.setAttribute('x1',t*100);vl.setAttribute('x2',t*100);vl.setAttribute('y1',Y(v));
+tt.style.left=Math.min(Math.max(t*10,10),90)+'%';tt.style.transform='translateX(-50%)';
+if(yp<42){tt.style.top='calc('+yp+'% + 18px)'}else{tt.style.top='calc('+yp+'% - 88px)'}
+tt.innerHTML=lab+' at '+rate+'%<div><b>'+v.toFixed(2)+'</b><em>'+Math.round(v/10)+'%</em></div>'}
+document.getElementById('seg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;rate=+b.dataset.r;this.querySelectorAll('button').forEach(function(x){var on=x===b;x.setAttribute('aria-pressed',on);x.classList.toggle('on',on)});draw()});
+function at(e){var b=cb.getBoundingClientRect();mark(Math.max(0,Math.min(10,Math.round((e.clientX-b.left)/b.width*10))))}
+cb.addEventListener('pointermove',at);cb.addEventListener('pointerdown',at);
+draw();
+})();
+</script>
 </body>
 </html>
