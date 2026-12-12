@@ -95,6 +95,45 @@ svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .feat img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--bd)}
 .feat .pills{margin-top:14px}
 @media(max-width:900px){.feat{grid-template-columns:1fr}}
+/* worked examples */
+:root{--neg:#F87171}
+[hidden]{display:none!important}
+.neg{color:var(--neg)}.pos{color:var(--pos)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.ex{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.ex{grid-template-columns:minmax(0,1fr)}}
+.fld{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.fld label{font-size:12px;color:var(--mute)}
+.fld input[type=number]{font:500 14px var(--f);color:var(--ink);background:#141116;border:1px solid var(--bd);border-radius:10px;padding:9px 12px;width:100%}
+.fld input[type=range]{width:100%;accent-color:var(--pink)}
+.fld .rv{float:right;color:var(--ink);font-weight:600}
+input:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.res{display:flex;flex-direction:column;gap:6px;min-width:0}
+.res .big{font-size:34px;color:var(--ink)}.res .big.pos{color:var(--pos)}.res .big.neg{color:var(--neg)}
+.res p{margin:0;color:var(--mute);font-size:13px;max-width:60ch}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--bd);font-size:13px}
+.kv span{color:var(--mute)}.kv b{font-weight:600;text-align:right}
+.lead{margin:0 0 4px;color:var(--mute);font-size:13px;max-width:70ch}
+.chart2{width:100%;height:auto;display:block;margin-top:6px}
+.chart2 text{font:500 13px var(--f);fill:#A097A0}
+.fr{display:grid;grid-template-columns:minmax(130px,1.3fr) 96px minmax(0,2fr) minmax(0,1.5fr);gap:6px 14px;align-items:center;padding:11px 0;border-top:1px solid var(--bd);font-size:13px}
+.fr label{font-weight:600}
+.fr input{font:500 14px var(--f);color:var(--ink);background:#141116;border:1px solid var(--bd);border-radius:10px;padding:7px 10px;width:100%}
+.fr small{color:var(--mute);font-size:12px}
+.fr.best{background:rgba(227,179,221,.07);border-radius:10px}
+.fr .tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:#3B3239;font-size:10px;font-weight:600;color:var(--pink)}
+.b2{height:10px;border-radius:5px;background:#1C181C;overflow:hidden}.b2 i{display:block;height:100%;background:linear-gradient(90deg,#B88AB3,#E3B3DD)}
+@media(max-width:700px){.fr{grid-template-columns:minmax(0,1fr) 96px}.fr .b2,.fr small{grid-column:1/-1}}
+.mh,.mr{display:grid;grid-template-columns:1fr 1fr 1.3fr 1.7fr;gap:8px;align-items:center;text-align:left;font:500 13px var(--f);padding:10px 8px}
+.mh{color:var(--dim);font-size:11px}
+.mr{width:100%;background:none;border:0;border-top:1px solid var(--bd);color:var(--ink);cursor:pointer;border-radius:0}
+.mr:hover{background:rgba(255,255,255,.04)}
+.mr[aria-pressed=true]{background:#3B3239}
+.mr:disabled{cursor:default;color:var(--ink)}
+.mr.ok{background:rgba(74,222,128,.1)}.mr.miss{background:rgba(248,113,113,.12)}.mr.fp{background:rgba(232,181,101,.12)}
+.mr em{font-style:normal;font-size:12px;color:var(--mute)}
+.mr.ok em{color:var(--pos)}.mr.miss em{color:var(--neg)}.mr.fp em{color:var(--amb)}
+@media(max-width:700px){.mh{display:none}.mr{grid-template-columns:1fr 1fr}.mr em{grid-column:1/-1}}
 /* extra cards */
 .g2{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
 @media(max-width:900px){.g2{grid-template-columns:1fr}}
@@ -129,7 +168,7 @@ svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-widt
 <a class="on" href="#top"><svg class="i"><use href="#grid"/></svg>Dashboard</a>
 <a href="#projects"><svg class="i"><use href="#fold"/></svg>Projects</a>
 <a href="#toolbox"><svg class="i"><use href="#tool"/></svg>Toolbox</a>
-<a href="#performance"><svg class="i"><use href="#clk"/></svg>Worked example</a>
+<a href="#performance"><svg class="i"><use href="#clk"/></svg>Worked examples</a>
 <a href="#experience"><svg class="i"><use href="#clk"/></svg>Experience</a>
 </nav>
 <div class="sb">
@@ -207,7 +246,74 @@ svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-widt
 </section>
 
 <section class="card" id="performance">
-<div class="ch" style="flex-wrap:wrap"><h2 class="ct">What 1,000 received later is worth today</h2>
+<h2 class="ct">Worked examples</h2>
+<p class="lead">Small models you can change. They use made-up numbers, not data from any company.</p>
+<div class="tabs" id="tabs" role="group" aria-label="Choose an example">
+<button class="pill sm on" data-p="p-profit" aria-pressed="true">Profit on an order</button>
+<button class="pill sm" data-p="p-reorder" aria-pressed="false">When to reorder</button>
+<button class="pill sm" data-p="p-drop" aria-pressed="false">Where customers drop off</button>
+<button class="pill sm" data-p="p-match" aria-pressed="false">Spot the mismatch</button>
+<button class="pill sm" data-p="p-tv" aria-pressed="false">Time value of money</button>
+</div>
+
+<div id="p-profit" class="ex">
+<div>
+<div class="fld"><label for="pr-price">Selling price (₹)</label><input id="pr-price" type="number" min="0" value="1999"></div>
+<div class="fld"><label for="pr-cost">What the item costs you (₹)</label><input id="pr-cost" type="number" min="0" value="1100"></div>
+<div class="fld"><label for="pr-out">Shipping to the customer (₹)</label><input id="pr-out" type="number" min="0" value="70"></div>
+<div class="fld"><label for="pr-back">Shipping a return back (₹)</label><input id="pr-back" type="number" min="0" value="70"></div>
+<div class="fld"><label for="pr-pack">Packaging (₹)</label><input id="pr-pack" type="number" min="0" value="25"></div>
+<div class="fld"><label for="pr-fee">Payment fee (%), GST added</label><input id="pr-fee" type="number" min="0" step="0.1" value="2"></div>
+<div class="fld"><label for="pr-ret">Orders returned <span class="rv" id="pr-ret-v"></span></label><input id="pr-ret" type="range" min="0" max="60" value="25"></div>
+<div class="fld"><label for="pr-dmg">Returns you can't resell <span class="rv" id="pr-dmg-v"></span></label><input id="pr-dmg" type="range" min="0" max="100" value="30"></div>
+</div>
+<div class="res" aria-live="polite">
+<span class="note">You keep, on average, per order</span>
+<p class="big" id="pr-e"></p>
+<p id="pr-s"></p>
+<div class="kv"><span>If nobody returned anything</span><b id="pr-k"></b></div>
+<div class="kv"><span>Each returned order loses</span><b id="pr-r"></b></div>
+<div class="kv"><span>Every 5 more points of returns cost</span><b id="pr-5"></b></div>
+<div class="kv"><span>Turns into a loss when returns pass</span><b id="pr-be"></b></div>
+<p class="note">The payment fee isn't refunded on returns. Returned items you can resell go back on the shelf at no cost.</p>
+</div>
+</div>
+
+<div id="p-reorder" class="ex" hidden>
+<div>
+<div class="fld"><label for="ro-daily">Units sold per day</label><input id="ro-daily" type="number" min="1" value="12"></div>
+<div class="fld"><label for="ro-lead">Days the supplier takes to deliver</label><input id="ro-lead" type="number" min="0" value="14"></div>
+<div class="fld"><label for="ro-safe">Spare days of stock you want left on arrival</label><input id="ro-safe" type="number" min="0" value="5"></div>
+<div class="fld"><label for="ro-stock">Units in stock today</label><input id="ro-stock" type="number" min="0" value="260"></div>
+</div>
+<div class="res" aria-live="polite">
+<p class="big" id="ro-h"></p>
+<p id="ro-t"></p>
+<svg class="chart2" id="ro-c" viewBox="0 0 600 240" role="img" aria-label="Stock level falling over time, with the order point and the delivery date marked"></svg>
+<div class="kv"><span>Order when stock falls to</span><b id="ro-rop"></b></div>
+<div class="kv"><span>Stock runs out on day</span><b id="ro-run"></b></div>
+<div class="kv"><span>A new order would arrive on day</span><b id="ro-arr"></b></div>
+</div>
+</div>
+
+<div id="p-drop" hidden>
+<p class="lead">Five steps to open an account. Change the numbers, then see which step is worth fixing. Winning back people early only helps as far as they carry on to the end.</p>
+<div class="fld" style="max-width:360px;margin-top:10px"><label for="fn-rec">People won back at the step you fix <span class="rv" id="fn-rec-v"></span></label><input id="fn-rec" type="range" min="10" max="100" step="5" value="30"></div>
+<div id="fn-rows"></div>
+<p id="fn-s" style="margin:12px 0 0;color:var(--ink);font-size:14px" aria-live="polite"></p>
+</div>
+
+<div id="p-match" hidden>
+<p class="lead">Two lists should agree. Some rows don't. Click the rows you think are wrong, then check.</p>
+<div class="tabs" style="margin:10px 0" id="mm-sets" role="group" aria-label="Choose a set"></div>
+<div class="mh" aria-hidden="true"><span>Reference</span><span id="mm-h1"></span><span id="mm-h2"></span><span></span></div>
+<div id="mm-rows"></div>
+<div class="pills" style="margin-top:14px"><button class="pill sm on" id="mm-check">Check my answers</button><button class="pill sm" id="mm-reset">Start again</button></div>
+<p id="mm-s" style="margin:12px 0 0;font-size:14px" aria-live="polite"></p>
+</div>
+
+<div id="p-tv" hidden>
+<div class="ch" style="flex-wrap:wrap"><h3 class="ct">What 1,000 received later is worth today</h3>
 <div class="pills" id="seg" role="group" aria-label="Discount rate"><button class="pill sm" data-r="6" aria-pressed="false">6%</button><button class="pill sm" data-r="8" aria-pressed="false">8%</button><button class="pill sm on" data-r="10" aria-pressed="true">10%</button><button class="pill sm" data-r="12" aria-pressed="false">12%</button></div></div>
 <div class="cw"><div class="cb" id="cb">
 <svg class="c" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ag" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#B88AB3" stop-opacity=".5"/><stop offset="1" stop-color="#B88AB3" stop-opacity="0"/></linearGradient></defs>
@@ -219,6 +325,7 @@ svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-widt
 </div>
 <div class="xl"><span>Today</span><span>Yr 1</span><span>Yr 2</span><span>Yr 3</span><span>Yr 4</span><span>Yr 5</span><span>Yr 6</span><span>Yr 7</span><span>Yr 8</span><span>Yr 9</span><span>Yr 10</span></div></div>
 <p class="note">From my finance coursework: PV = 1,000 / (1 + r)ᵗ. The badge shows how much of the 1,000 is left. A worked example, not market data.</p>
+</div>
 </section>
 
 <div class="g2" id="experience">
@@ -268,6 +375,96 @@ document.getElementById('seg').addEventListener('click',function(e){var b=e.targ
 function at(e){var b=cb.getBoundingClientRect();mark(Math.max(0,Math.min(10,Math.round((e.clientX-b.left)/b.width*10))))}
 cb.addEventListener('pointermove',at);cb.addEventListener('pointerdown',at);
 draw();
+})();
+
+(function(){
+var $=function(id){return document.getElementById(id)};
+var inr=function(n){return(n<0?'−':'')+'₹'+Math.abs(Math.round(n)).toLocaleString('en-IN')};
+var num=function(id){var v=parseFloat($(id).value);return isFinite(v)&&v>=0?v:0};
+/* tabs */
+var tabs=$('tabs');
+tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ tabs.querySelectorAll('button').forEach(function(x){var on=x===b;x.setAttribute('aria-pressed',on);x.classList.toggle('on',on);$(x.dataset.p).hidden=!on})});
+/* 1. profit on one order */
+function profit(){
+ var price=num('pr-price'),cost=num('pr-cost'),out=num('pr-out'),back=num('pr-back'),pack=num('pr-pack'),ret=num('pr-ret')/100,dmg=num('pr-dmg')/100;
+ var fee=price*num('pr-fee')/100*1.18,K=price-cost-out-pack-fee,R=-(out+back+pack+fee+dmg*cost),E=(1-ret)*K+ret*R;
+ $('pr-ret-v').textContent=Math.round(ret*100)+'%';$('pr-dmg-v').textContent=Math.round(dmg*100)+'%';
+ $('pr-e').textContent=inr(E);$('pr-e').className='big '+(E<0?'neg':'pos');
+ $('pr-k').textContent=inr(K);$('pr-r').textContent=inr(R);$('pr-5').textContent=inr(0.05*(K-R))+' per order';
+ var be=K>0?K/(K-R):0;
+ $('pr-be').textContent=K<=0?'Never. It loses money even with no returns':Math.round(be*100)+'%';
+ $('pr-s').textContent=E<0?'At this return rate every order loses money, so selling more makes it worse.':'Over 100 orders, that is about '+inr(E*100)+'. Returns take '+inr((K-E)*100)+' of what you would otherwise keep.';
+}
+['pr-price','pr-cost','pr-out','pr-back','pr-pack','pr-fee','pr-ret','pr-dmg'].forEach(function(id){$(id).addEventListener('input',profit)});
+/* 2. when to reorder */
+function reorder(){
+ var d=Math.max(num('ro-daily'),0.1),L=num('ro-lead'),S=num('ro-safe'),st=num('ro-stock');
+ var rop=d*(L+S),run=st/d,od=Math.max(0,(st-rop)/d),arr=od+L,gap=Math.max(0,arr-run);
+ var late=st<=rop;
+ $('ro-h').textContent=late?'Order today':'Order in '+Math.round(od)+' days';
+ $('ro-h').className='big '+(gap>0?'neg':late?'':'pos');
+ $('ro-t').textContent=gap>0?'Delivery takes '+L+' days, but you run out on day '+Math.round(run)+'. You would have no stock for about '+Math.round(gap)+' days. Order today and ask the supplier to rush it, or buy a smaller batch elsewhere.':late?'You are at or below the order point, so order now. Stock lasts until day '+Math.round(run)+' and the delivery arrives on day '+Math.round(arr)+'.':'When stock falls to '+Math.round(rop)+' units, order. The delivery lands on day '+Math.round(arr)+' with about '+Math.round(d*S)+' units still on the shelf.';
+ $('ro-rop').textContent=Math.round(rop)+' units';$('ro-run').textContent=Math.round(run);$('ro-arr').textContent=Math.round(arr);
+ var W=600,H=240,l=44,r=12,t=16,b=34,mx=Math.max(run,arr,10)*1.1,my=Math.max(st,rop,1)*1.1;
+ var X=function(v){return l+v/mx*(W-l-r)},Y=function(v){return t+(1-v/my)*(H-t-b)};
+ var g='<line x1="'+l+'" y1="'+Y(0)+'" x2="'+(W-r)+'" y2="'+Y(0)+'" stroke="rgba(255,255,255,.15)"/>'
+  +'<rect x="'+X(od)+'" y="'+t+'" width="'+Math.max(X(arr)-X(od),1)+'" height="'+(Y(0)-t)+'" fill="rgba(227,179,221,.13)"/>'
+  +'<line x1="'+l+'" y1="'+Y(rop)+'" x2="'+(W-r)+'" y2="'+Y(rop)+'" stroke="#E8B565" stroke-dasharray="5 5"/>'
+  +'<path d="M'+X(0)+' '+Y(st)+'L'+X(run)+' '+Y(0)+'" fill="none" stroke="#E3B3DD" stroke-width="2.5"/>'
+  +'<circle cx="'+X(od)+'" cy="'+Y(Math.max(0,st-d*od))+'" r="5" fill="#F7D9F2"/>'
+  +'<line x1="'+X(arr)+'" y1="'+t+'" x2="'+X(arr)+'" y2="'+Y(0)+'" stroke="'+(gap>0?'#F87171':'#4ADE80')+'" stroke-width="2"/>'
+  +'<text x="'+(W-r)+'" y="'+(Y(rop)-6)+'" text-anchor="end">Order point</text>'
+  +'<text x="'+Math.min(X(arr)+6,W-90)+'" y="'+(t+12)+'">Delivery</text>'
+  +'<text x="'+X(od)+'" y="'+(H-10)+'" text-anchor="middle">Order</text>'
+  +'<text x="'+(W-r)+'" y="'+(H-10)+'" text-anchor="end">Days from today</text>';
+ $('ro-c').innerHTML=g;
+}
+['ro-daily','ro-lead','ro-safe','ro-stock'].forEach(function(id){$(id).addEventListener('input',reorder)});
+/* 3. where customers drop off */
+var FN=[['Opened the signup page',1000],['Filled in the form',640],['Verified their phone number',410],['Uploaded documents',230],['Account approved',190]],fnBuilt=false;
+function funnel(){
+ var rec=num('fn-rec')/100,host=$('fn-rows');$('fn-rec-v').textContent=Math.round(rec*100)+'%';
+ if(!fnBuilt){host.innerHTML=FN.map(function(f,i){return '<div class="fr" id="fr'+i+'"><label for="fn'+i+'">'+f[0]+'<span id="fg'+i+'"></span></label><input id="fn'+i+'" type="number" min="0" value="'+f[1]+'"><div class="b2"><i id="fb'+i+'"></i></div><small id="ft'+i+'"></small></div>'}).join('');
+  FN.forEach(function(f,i){$('fn'+i).addEventListener('input',funnel)});fnBuilt=true}
+ var c=FN.map(function(f,i){return num('fn'+i)});c[0]=Math.max(c[0],1);for(var i=1;i<c.length;i++)c[i]=Math.min(c[i],c[i-1]);
+ var fin=c[c.length-1],gain=[],lost=[],best=-1,big=-1;
+ for(i=1;i<c.length;i++){lost[i]=c[i-1]-c[i];gain[i]=c[i]>0?lost[i]*rec*fin/c[i]:0;if(best<0||gain[i]>gain[best])best=i;if(big<0||lost[i]>lost[big])big=i}
+ FN.forEach(function(f,i){
+  $('fb'+i).style.width=(c[i]/c[0]*100)+'%';$('fr'+i).classList.toggle('best',i===best);
+  $('fg'+i).innerHTML=i===best?'<span class="tag">Best to fix</span>':'';
+  $('ft'+i).textContent=i===0?'Everyone starts here':'Lost '+lost[i].toLocaleString('en-IN')+' people ('+Math.round(lost[i]/c[i-1]*100)+'% of those who got this far). Fixing this adds about '+Math.round(gain[i])+' approved accounts.'});
+ $('fn-s').textContent=best===big?'The biggest drop and the best fix are the same step: '+FN[best][0].toLowerCase()+'. Winning back '+Math.round(rec*100)+'% there adds about '+Math.round(gain[best])+' approved accounts.':'The biggest drop is at "'+FN[big][0].toLowerCase()+'", but fixing "'+FN[best][0].toLowerCase()+'" adds more approved accounts, about '+Math.round(gain[best])+'. People you win back early still have to get through every step after.';
+}
+$('fn-rec').addEventListener('input',funnel);
+/* 4. spot the mismatch */
+var SETS=[
+ {name:'Invoices and payments',h:['We invoiced','We received'],rows:[
+  ['INV-1041','₹12,400','₹12,400',0],['INV-1042','₹8,750','₹8,570',1,'Two digits were swapped. The customer paid ₹180 less than the invoice.'],['INV-1043','₹5,200','₹5,200',0],
+  ['INV-1044','₹19,999','Nothing received',1,'No payment arrived for this invoice, so it needs chasing.'],['INV-1045','₹3,150','₹3,150',0],['INV-1046','₹7,800','₹7,800',0],
+  ['INV-1047','₹4,600','₹4,600 and ₹4,600',1,'The customer paid twice. ₹4,600 should be refunded or held as credit.'],['INV-1048','₹6,300','₹6,300',0]]},
+ {name:'Stock count',h:['System says','Shelf count'],rows:[
+  ['SKU-201','40 units','40 units',0],['SKU-202','35 units','35 units',0],['SKU-203','22 units','12 units',1,'Ten units are missing. Check for damage, theft or a sale that was never recorded.'],
+  ['SKU-204','18 units','18 units',0],['SKU-205','0 units','6 units',1,'Six units are on the shelf that the system doesn\'t know about. A return may not have been logged.'],['SKU-206','51 units','51 units',0],
+  ['SKU-207','9 units','9 units',0],['SKU-208','14 units','41 units',1,'The digits look swapped. One of the two numbers was typed wrongly.']]}];
+var si=0,checked=false,flags={};
+function drawMatch(){
+ var set=SETS[si];$('mm-h1').textContent=set.h[0];$('mm-h2').textContent=set.h[1];
+ $('mm-sets').innerHTML=SETS.map(function(x,i){return '<button class="pill sm'+(i===si?' on':'')+'" data-i="'+i+'" aria-pressed="'+(i===si)+'">'+x.name+'</button>'}).join('');
+ $('mm-rows').innerHTML=set.rows.map(function(r,i){return '<button class="mr" data-i="'+i+'" aria-pressed="false"><span>'+r[0]+'</span><span>'+r[1]+'</span><span>'+r[2]+'</span><em></em></button>'}).join('');
+ flags={};checked=false;$('mm-s').textContent='';
+}
+$('mm-sets').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;si=+b.dataset.i;drawMatch()});
+$('mm-rows').addEventListener('click',function(e){var b=e.target.closest('.mr');if(!b||checked)return;var i=b.dataset.i;flags[i]=!flags[i];b.setAttribute('aria-pressed',!!flags[i])});
+$('mm-check').addEventListener('click',function(){
+ if(checked)return;checked=true;var rows=SETS[si].rows,found=0,total=0,wrong=0;
+ [].forEach.call($('mm-rows').children,function(el,i){var r=rows[i],f=!!flags[i];el.disabled=true;el.setAttribute('aria-pressed','false');
+  if(r[3]){total++;if(f){found++;el.className='mr ok';el.lastChild.textContent='Found it. '+r[4]}else{el.className='mr miss';el.lastChild.textContent='Missed. '+r[4]}}
+  else if(f){wrong++;el.className='mr fp';el.lastChild.textContent='These two agree.'}});
+ $('mm-s').textContent='You found '+found+' of '+total+(wrong?' and flagged '+wrong+' that were fine':'')+'. '+(found===total&&!wrong?'Nothing slipped past you.':'Real checks add one more step: every difference gets a reason before it is closed.');
+});
+$('mm-reset').addEventListener('click',drawMatch);
+profit();reorder();funnel();drawMatch();
 })();
 </script>
 </body>
