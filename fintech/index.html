@@ -88,6 +88,13 @@ svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .tt b{font-size:14px;color:var(--ink);font-weight:700}
 .tt em{font-style:normal;font-size:10px;color:var(--pos);background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.3);padding:2px 7px;border-radius:6px}
 .note{margin:0;color:var(--dim);font-size:11px}
+/* featured project */
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center}
+.feat h2{margin:0 0 8px;font-size:clamp(22px,2.4vw,30px);font-weight:500;letter-spacing:-.01em;line-height:1.15}
+.feat p{margin:0 0 10px;color:var(--mute);max-width:52ch;font-size:14px}
+.feat img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--bd)}
+.feat .pills{margin-top:14px}
+@media(max-width:900px){.feat{grid-template-columns:1fr}}
 /* extra cards */
 .g2{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
 @media(max-width:900px){.g2{grid-template-columns:1fr}}
@@ -167,6 +174,7 @@ svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-widt
 <div id="wl">
 <div class="wr" data-c="data"><span class="wi">SQ</span><div><b>SQL</b><small>Scaler</small></div><span class="r g">Certificate</span></div>
 <div class="wr" data-c="data"><span class="wi">Py</span><div><b>Python and data analysis</b><small>freeCodeCamp, IBM Data Science</small></div><span class="r g">Certificate</span></div>
+<div class="wr" data-c="data"><span class="wi">RC</span><div><b>Payment reconciliation</b><small>Settlement Check, my own project</small></div><span class="r g">Project</span></div>
 <div class="wr" data-c="data"><span class="wi">ML</span><div><b>Machine learning</b><small>Scaler, freeCodeCamp</small></div><span class="r g">Certificate</span></div>
 <div class="wr" data-c="build" hidden><span class="wi">Re</span><div><b>React</b><small>Scaler</small></div><span class="r g">Certificate</span></div>
 <div class="wr" data-c="build" hidden><span class="wi">API</span><div><b>Flask, FastAPI, Postman</b><small>Cursa</small></div><span class="r g">Certificate</span></div>
@@ -179,13 +187,24 @@ svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-widt
 <section class="card" id="projects">
 <div class="ch"><h2 class="ct">My Projects</h2><div class="pr"><a class="pill sm" href="https://github.com/natasha2308">See all</a><a class="ib" style="width:30px;height:30px" href="https://github.com/natasha2308" aria-label="All projects on GitHub"><svg class="i" style="width:13px;height:13px"><use href="#arr"/></svg></a></div></div>
 <div class="tiles">
-<a class="tile" href="https://github.com/natasha2308"><b>Inventory Management System</b><span class="g">Featured</span><span class="lg">IM</span><div class="ft"><span>INV</span><span>Built solo</span></div></a>
-<a class="tile" href="https://github.com/natasha2308/Client-Onboarding-Requirements-Tracker"><b>Client Onboarding Tracker</b><span class="g">Featured</span><span class="lg">CO</span><div class="ft"><span>ONB</span><span>Built solo</span></div></a>
-<a class="tile" href="https://github.com/natasha2308"><b>AI Tutoring Assistant</b><span class="g">Built solo</span><span class="lg">AI</span><div class="ft"><span>TUT</span><span>Built solo</span></div></a>
-<a class="tile" href="https://github.com/natasha2308"><b>More on GitHub</b><span class="g">All projects</span><span class="lg"><svg class="i" style="width:12px;height:12px"><use href="#arr"/></svg></span><div class="ft"><span>GIT</span><span>Open</span></div></a>
+<a class="tile" href="https://github.com/natasha2308/payment-reconciliation"><b>Settlement Check</b><span class="g">Featured</span><span class="lg">SC</span><div class="ft"><span>REC</span><span>Built solo</span></div></a>
+<a class="tile" href="https://github.com/natasha2308/Client-Onboarding-Requirements-Tracker"><b>Client Onboarding Tracker</b><span class="g">Team project</span><span class="lg">CO</span><div class="ft"><span>ONB</span><span>Front end</span></div></a>
+<a class="tile" href="https://github.com/natasha2308"><b>Inventory Management System</b><span class="g">Team project</span><span class="lg">IM</span><div class="ft"><span>INV</span><span>Front end</span></div></a>
+<a class="tile" href="https://github.com/natasha2308"><b>AI Tutoring Assistant</b><span class="g">Team project</span><span class="lg">AI</span><div class="ft"><span>TUT</span><span>Front end</span></div></a>
+<a class="tile" style="grid-column:1/-1" href="https://github.com/natasha2308"><b>More on GitHub</b><span class="g">All projects</span><span class="lg"><svg class="i" style="width:12px;height:12px"><use href="#arr"/></svg></span><div class="ft"><span>GIT</span><span>Open</span></div></a>
 </div>
 </section>
 </div>
+
+<section class="card feat" id="settlement">
+<div>
+<h2>Settlement Check</h2>
+<p>A payment gateway pays a business in batches, and one batch covers many orders. This page matches each bank payout to the orders inside it and lists what is short, late or missing. It also checks every fee and GST against the agreed rate and writes the email to the gateway.</p>
+<p>You can upload your own gateway report and bank statement. The files stay in your browser. The demo uses made-up data with problems added on purpose.</p>
+<div class="pills"><a class="glow" href="https://natasha2308.github.io/payment-reconciliation/">Open the live demo</a><a class="pill" href="https://github.com/natasha2308/payment-reconciliation">See the code</a></div>
+</div>
+<a href="https://natasha2308.github.io/payment-reconciliation/"><img src="settlement-check.png" width="1200" height="1000" alt="Settlement Check showing four cards for money that was never sent, payouts that are short, fees above the agreed rate and slow payouts" loading="lazy"></a>
+</section>
 
 <section class="card" id="performance">
 <div class="ch" style="flex-wrap:wrap"><h2 class="ct">What 1,000 received later is worth today</h2>
