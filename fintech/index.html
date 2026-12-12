@@ -438,26 +438,46 @@ function funnel(){
 }
 $('fn-rec').addEventListener('input',funnel);
 /* 4. spot the mismatch */
-var SETS=[
- {name:'Invoices and payments',h:['We invoiced','We received'],rows:[
-  ['INV-1041','₹12,400','₹12,400',0],['INV-1042','₹8,750','₹8,570',1,'Two digits were swapped. The customer paid ₹180 less than the invoice.'],['INV-1043','₹5,200','₹5,200',0],
-  ['INV-1044','₹19,999','Nothing received',1,'No payment arrived for this invoice, so it needs chasing.'],['INV-1045','₹3,150','₹3,150',0],['INV-1046','₹7,800','₹7,800',0],
-  ['INV-1047','₹4,600','₹4,600 and ₹4,600',1,'The customer paid twice. ₹4,600 should be refunded or held as credit.'],['INV-1048','₹6,300','₹6,300',0]]},
- {name:'Stock count',h:['System says','Shelf count'],rows:[
-  ['SKU-201','40 units','40 units',0],['SKU-202','35 units','35 units',0],['SKU-203','22 units','12 units',1,'Ten units are missing. Check for damage, theft or a sale that was never recorded.'],
-  ['SKU-204','18 units','18 units',0],['SKU-205','0 units','6 units',1,'Six units are on the shelf that the system doesn\'t know about. A return may not have been logged.'],['SKU-206','51 units','51 units',0],
-  ['SKU-207','9 units','9 units',0],['SKU-208','14 units','41 units',1,'The digits look swapped. One of the two numbers was typed wrongly.']]}];
+var R=function(a,b){return a+Math.floor(Math.random()*(b-a+1))};
+var pick=function(a){return a[R(0,a.length-1)]};
+var money=function(n){return '₹'+n.toLocaleString('en-IN')};
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=R(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+function swapDigits(n){var s=String(n),ix=[];for(var i=0;i<s.length-1;i++)if(s[i]!==s[i+1]&&!(i===0&&s[1]==='0'))ix.push(i);if(!ix.length)return null;var k=pick(ix);return +(s.slice(0,k)+s[k+1]+s[k]+s.slice(k+2))}
+function makeInvoices(){
+ var bad=shuffle([0,1,2,3,4,5,6,7]).slice(0,R(2,4)),types=shuffle(['swap','missing','twice','short']),base=R(1001,9400),rows=[];
+ for(var i=0;i<8;i++){
+  var amt=R(30,500)*50,k=bad.indexOf(i),r=['INV-'+(base+i),money(amt),money(amt),0];
+  if(k>=0){var t=types[k%types.length],w=t==='swap'?swapDigits(amt):null;if(t==='swap'&&w===null)t='short';r[3]=1;
+   if(t==='swap'){r[2]=money(w);r[4]='Two digits were swapped. The customer paid '+money(Math.abs(amt-w))+(w<amt?' less':' more')+' than the invoice.'}
+   else if(t==='missing'){r[2]='Nothing received';r[4]='No payment arrived for this invoice, so it needs chasing.'}
+   else if(t==='twice'){r[2]=money(amt)+' and '+money(amt);r[4]='The customer paid twice. '+money(amt)+' should be refunded or held as credit.'}
+   else{var d=pick([100,150,200,250,300,500]);r[2]=money(amt-d);r[4]='The customer paid '+money(d)+' less than the invoice. A bank charge may have been taken out of the payment.'}}
+  rows.push(r)}
+ return rows}
+function makeStock(){
+ var bad=shuffle([0,1,2,3,4,5,6,7]).slice(0,R(2,4)),types=shuffle(['short','extra','swap','zero']),base=R(201,880),rows=[];
+ for(var i=0;i<8;i++){
+  var u=R(8,60),k=bad.indexOf(i),r=['SKU-'+(base+i),u+' units',u+' units',0];
+  if(k>=0){var t=types[k%types.length];r[3]=1;
+   if(t==='swap'){var w=null;while(w===null||w<10){u=R(12,98);w=swapDigits(u)}r[1]=u+' units';r[2]=w+' units';r[4]='The digits look swapped. One of the two numbers was typed wrongly.'}
+   else if(t==='short'){var m=R(3,Math.min(12,u-1));r[2]=(u-m)+' units';r[4]=m+' units are missing. Check for damage, theft or a sale that was never recorded.'}
+   else if(t==='extra'){var e=R(3,9);r[2]=(u+e)+' units';r[4]='There are '+e+' more units on the shelf than the system shows. A return may not have been logged.'}
+   else{r[2]='0 units';r[4]='The system shows '+u+' units but the shelf is empty. The stock may have been moved or sold without a record.'}}
+  rows.push(r)}
+ return rows}
+var SETS=[{name:'Invoices and payments',h:['We invoiced','We received'],make:makeInvoices},{name:'Stock count',h:['System says','Shelf count'],make:makeStock}];
+var cur=null;
 var si=0,checked=false,flags={};
 function drawMatch(){
- var set=SETS[si];$('mm-h1').textContent=set.h[0];$('mm-h2').textContent=set.h[1];
+ var set=SETS[si];cur={h:set.h,rows:set.make()};$('mm-h1').textContent=set.h[0];$('mm-h2').textContent=set.h[1];
  $('mm-sets').innerHTML=SETS.map(function(x,i){return '<button class="pill sm'+(i===si?' on':'')+'" data-i="'+i+'" aria-pressed="'+(i===si)+'">'+x.name+'</button>'}).join('');
- $('mm-rows').innerHTML=set.rows.map(function(r,i){return '<button class="mr" data-i="'+i+'" aria-pressed="false"><span>'+r[0]+'</span><span>'+r[1]+'</span><span>'+r[2]+'</span><em></em></button>'}).join('');
+ $('mm-rows').innerHTML=cur.rows.map(function(r,i){return '<button class="mr" data-i="'+i+'" aria-pressed="false"><span>'+r[0]+'</span><span>'+r[1]+'</span><span>'+r[2]+'</span><em></em></button>'}).join('');
  flags={};checked=false;$('mm-s').textContent='';
 }
 $('mm-sets').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;si=+b.dataset.i;drawMatch()});
 $('mm-rows').addEventListener('click',function(e){var b=e.target.closest('.mr');if(!b||checked)return;var i=b.dataset.i;flags[i]=!flags[i];b.setAttribute('aria-pressed',!!flags[i])});
 $('mm-check').addEventListener('click',function(){
- if(checked)return;checked=true;var rows=SETS[si].rows,found=0,total=0,wrong=0;
+ if(checked)return;checked=true;var rows=cur.rows,found=0,total=0,wrong=0;
  [].forEach.call($('mm-rows').children,function(el,i){var r=rows[i],f=!!flags[i];el.disabled=true;el.setAttribute('aria-pressed','false');
   if(r[3]){total++;if(f){found++;el.className='mr ok';el.lastChild.textContent='Found it. '+r[4]}else{el.className='mr miss';el.lastChild.textContent='Missed. '+r[4]}}
   else if(f){wrong++;el.className='mr fp';el.lastChild.textContent='These two agree.'}});
