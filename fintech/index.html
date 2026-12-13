@@ -150,8 +150,8 @@ input:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
 
 /* motion */
 #pg{position:fixed;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--mau),var(--pink));transform:scaleX(0);transform-origin:left;z-index:90;pointer-events:none}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease-out,transform .8s cubic-bezier(.2,.8,.2,1)}
-.rv.in{opacity:1;transform:none}
+.rvl{opacity:0;transform:translateY(26px);transition:opacity .8s ease-out,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rvl.in{opacity:1;transform:none}
 .side{animation:slidein .9s cubic-bezier(.2,.8,.2,1) backwards}
 @keyframes slidein{from{opacity:0;transform:translateX(-26px)}}
 .top h1 span{background:linear-gradient(100deg,var(--pink) 38%,#fff 50%,var(--pink) 62%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 5s 1.5s ease-in-out infinite}
@@ -515,12 +515,12 @@ addEventListener('scroll',pr,{passive:true});pr();
 if(!('IntersectionObserver' in window))return;
 var cards=[].slice.call(document.querySelectorAll('.main .card,.main > .bar,.main > .top'));
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.06});
-cards.forEach(function(c,i){c.classList.add('rv');c.style.transitionDelay=((i%3)*.09)+'s';io.observe(c)});
+cards.forEach(function(c,i){c.classList.add('rvl');c.style.transitionDelay=((i%3)*.09)+'s';io.observe(c)});
 var wt=document.getElementById('wt');
 if(wt)wt.addEventListener('click',function(){setTimeout(function(){document.querySelectorAll('#wl .wr:not([hidden])').forEach(function(r,i){r.classList.remove('wa');void r.offsetWidth;r.style.animationDelay=(i*.06)+'s';r.classList.add('wa')})},0)});
 var b=document.querySelector('.hold .big');
 if(b&&!RM){var n=+b.textContent,lines='';for(var i=0;i<=10+n;i++)lines+='<i>'+(i%10)+'</i>';b.innerHTML='<span class="od"><span class="rl">'+lines+'</span></span>';var rl=b.firstChild.firstChild;
- var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){io2.disconnect();setTimeout(function(){rl.style.transform='translateY(-'+((10+n)*1.15)+'em)'},350)}},{threshold:.6});io2.observe(b)}
+ var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){io2.disconnect();setTimeout(function(){rl.style.transform='translateY(-'+((10+n)*1.15)+'em)'},350);setTimeout(function(){b.textContent=n},2700)}},{threshold:.6});io2.observe(b)}
 })();
 </script>
 </body>
