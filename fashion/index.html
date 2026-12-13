@@ -192,9 +192,19 @@ a:focus-visible,.pin:focus-visible{outline:2px solid var(--brass);outline-offset
 .state,.mqw{background-image:radial-gradient(130% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.38) 100%),repeating-linear-gradient(90deg,rgba(0,0,0,.3) 0 2px,rgba(255,205,195,.06) 2px 3px,transparent 3px 6px),repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);background-size:100% 100%,auto,auto;background-position:0 0}
 .mqw{background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.3) 0 2px,rgba(255,205,195,.06) 2px 3px,transparent 3px 6px),repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);background-size:auto,auto}
 #contact{background-image:radial-gradient(130% 100% at 50% 50%,transparent 50%,rgba(0,0,0,.5) 100%),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8'><circle cx='2' cy='2' r='.95' fill='%23000' fill-opacity='.5'/><circle cx='6' cy='6' r='.95' fill='%23000' fill-opacity='.5'/><circle cx='6' cy='2' r='.7' fill='%23FFE1F5' fill-opacity='.11'/><circle cx='2' cy='6' r='.7' fill='%23FFE1F5' fill-opacity='.11'/></svg>");background-size:100% 100%,8px 8px;background-position:0 0,0 0}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation-iteration-count:1!important}.rv{transform:none!important}}
 /* new weave for all four wool sections: herringbone. Colors stay, only the cloth pattern changes. */
 .hero,.cal,.state,#contact{background-image:radial-gradient(130% 100% at 50% 50%,transparent 50%,rgba(0,0,0,.5) 100%),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'><g fill='none' stroke-linecap='square'><path d='M0 4 L8 -4 M0 8 L8 0 M0 12 L8 4 M0 16 L8 8 M0 20 L8 12 M8 0 L16 8 M8 4 L16 12 M8 8 L16 16 M8 -4 L16 4 M8 12 L16 20' stroke='rgba(0,0,0,.34)' stroke-width='1.5'/><path d='M0 5.6 L8 -2.4 M0 9.6 L8 1.6 M0 13.6 L8 5.6 M0 17.6 L8 9.6 M8 1.6 L16 9.6 M8 5.6 L16 13.6 M8 9.6 L16 17.6 M8 -2.4 L16 5.6 M8 13.6 L16 21.6' stroke='rgba(255,255,255,.06)' stroke-width='1'/><path d='M8 0 L8 16' stroke='rgba(0,0,0,.4)' stroke-width='1'/></g></svg>")!important;background-size:100% 100%,16px 16px!important;background-repeat:no-repeat,repeat!important}
+
+/* motion */
+#pgt{position:fixed;left:0;top:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;z-index:90;pointer-events:none;background:repeating-linear-gradient(90deg,var(--brass) 0 10px,transparent 10px 15px)}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.1,1),transform .9s cubic-bezier(.2,.7,.1,1)}
+.rv.in{opacity:1;transform:none}
+.pz{animation-play-state:paused!important}
+.tw .more{transition:letter-spacing .35s}.tw:hover .more{letter-spacing:.2em}
+.od{display:inline-block;height:1.1em;overflow:hidden;vertical-align:bottom;line-height:1.1}
+.rl{display:block;transition:transform 1.9s cubic-bezier(.16,.8,.2,1)}
+.rl i{display:block;font-style:normal;height:1.1em;line-height:1.1}
 </style>
 
 </head>
@@ -539,5 +549,20 @@ a:focus-visible,.pin:focus-visible{outline:2px solid var(--brass);outline-offset
 
 </div>
 
+
+<script>
+(function(){
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var bar=document.createElement('div');bar.id='pgt';document.body.appendChild(bar);
+function pr(){var m=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(m>0?scrollY/m:0)+')'}
+addEventListener('scroll',pr,{passive:true});pr();
+if(!('IntersectionObserver' in window))return;
+var show=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');e.target.classList.remove('pz');show.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.fd').forEach(function(el){if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pz');show.observe(el)}});
+document.querySelectorAll('.sec > .wrap > *').forEach(function(el){if(el.querySelector('.fd')||el.classList.contains('tags'))return;el.classList.add('rv');show.observe(el)});
+if(!RM)document.querySelectorAll('.tapei b').forEach(function(b){var n=parseInt(b.textContent,10);if(isNaN(n))return;var lines='';for(var i=0;i<=10+n;i++)lines+='<i>'+(i%10)+'</i>';b.innerHTML='<span class="od"><span class="rl">'+lines+'</span></span>';var rl=b.firstChild.firstChild;
+ var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){o.disconnect();setTimeout(function(){rl.style.transform='translateY(-'+((10+n)*1.1)+'em)'},300)}},{threshold:.6});o.observe(b)});
+})();
+</script>
 </body>
 </html>
