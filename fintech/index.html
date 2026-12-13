@@ -233,7 +233,7 @@ input:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
 <div id="wl">
 <div class="wr" data-c="data"><span class="wi">SQ</span><div><b>SQL</b><small>Scaler</small></div><span class="r g">Certificate</span></div>
 <div class="wr" data-c="data"><span class="wi">Py</span><div><b>Python and data analysis</b><small>freeCodeCamp, IBM Data Science</small></div><span class="r g">Certificate</span></div>
-<div class="wr" data-c="data"><span class="wi">RC</span><div><b>Payment reconciliation</b><small>Settlement Check, my own project</small></div><span class="r g">Project</span></div>
+<div class="wr" data-c="data"><span class="wi">RC</span><div><b>Payment reconciliation</b><small>Settlement Check, my own project, with a FastAPI backend</small></div><span class="r g">Project</span></div>
 <div class="wr" data-c="data"><span class="wi">ML</span><div><b>Machine learning</b><small>Scaler, freeCodeCamp</small></div><span class="r g">Certificate</span></div>
 <div class="wr" data-c="build" hidden><span class="wi">Re</span><div><b>React</b><small>Scaler</small></div><span class="r g">Certificate</span></div>
 <div class="wr" data-c="build" hidden><span class="wi">API</span><div><b>Flask, FastAPI, Postman</b><small>Cursa</small></div><span class="r g">Certificate</span></div>
@@ -259,10 +259,10 @@ input:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
 <div>
 <h2>Settlement Check</h2>
 <p>A payment gateway pays a business in batches, and one batch covers many orders. This page matches each bank payout to the orders inside it and lists what is short, late or missing. It also checks every fee and GST against the agreed rate and writes the email to the gateway.</p>
-<p>You can upload your own gateway report and bank statement. The files stay in your browser. The demo uses made-up data with problems added on purpose.</p>
+<p>A second tab handles regular customers who buy on credit and pay later, the way a kirana khata works. Each has an account, payments clear the oldest bills first, and the page shows who owes what and who to ask first. It saves in the browser, or on a FastAPI and SQLite backend that is in the same repo.</p><p>You can upload your own gateway report and bank statement. Those files stay in your browser. The demo uses made-up data with problems added on purpose.</p>
 <div class="pills"><a class="glow" href="https://natasha2308.github.io/payment-reconciliation/">Open the live demo</a><a class="pill" href="https://github.com/natasha2308/payment-reconciliation">See the code</a></div>
 </div>
-<a href="https://natasha2308.github.io/payment-reconciliation/"><img src="settlement-check.png" width="1200" height="1000" alt="Settlement Check showing four cards for money that was never sent, payouts that are short, fees above the agreed rate and slow payouts" loading="lazy"></a>
+<a href="https://natasha2308.github.io/payment-reconciliation/"><img src="settlement-check.png" width="1200" height="1000" alt="Settlement Check with two tabs, daily customers and regular customers, and a pipe diagram of where money leaks between the payment gateway and the bank" loading="lazy"></a>
 </section>
 
 <section class="card" id="performance">
