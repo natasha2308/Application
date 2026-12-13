@@ -119,6 +119,7 @@ a:focus-visible,.pin:focus-visible{outline:2px solid var(--brass);outline-offset
 .tw:nth-child(2){animation-delay:-2.3s;animation-duration:8s}
 .tw:nth-child(3){animation-delay:-4.1s;animation-duration:6.5s}
 .tw:nth-child(4){animation-delay:-1.2s;animation-duration:7.5s}
+.tw:nth-child(5){animation-delay:-3.4s;animation-duration:7s}
 .tw:hover{animation-play-state:paused}
 .tw::before{content:"";position:absolute;left:50%;top:0;width:2px;height:78px;background:var(--thread);transform:translateX(-50%)}
 .tag{position:relative;box-sizing:border-box;padding:56px 28px 28px;background:var(--cream);clip-path:polygon(20% 0,80% 0,100% 11%,100% 100%,0 100%,0 11%);display:flex;flex-direction:column;gap:14px;transition:transform .4s cubic-bezier(.2,.7,.1,1)}
@@ -258,7 +259,7 @@ a:focus-visible,.pin:focus-visible{outline:2px solid var(--brass);outline-offset
 
 <span class="pin" tabindex="0" style="left:50%;top:14%;animation-delay:0s" aria-label="Collar: onboarding">1<span class="tip c"><b>Collar: onboarding</b>The first thing a new client touches. My Client Onboarding and Requirements Tracker keeps it tidy.</span></span>
 
-<span class="pin" tabindex="0" style="left:63%;top:35%;animation-delay:0.4s" aria-label="Chest: reporting">2<span class="tip r"><b>Chest: reporting</b>Market share tracking at Tata Motors Passenger Vehicles, East Zone. Turning dealer data into numbers people can use.</span></span>
+<span class="pin" tabindex="0" style="left:63%;top:35%;animation-delay:0.4s" aria-label="Chest: reporting">2<span class="tip r"><b>Chest: reporting</b>Market share tracking at Tata Motors Passenger Vehicles, East Zone. Turning dealer data into numbers people can use. Settlement Check does the same for payouts.</span></span>
 
 <span class="pin" tabindex="0" style="left:40%;top:69%;animation-delay:0.8s" aria-label="Pocket: inventory">3<span class="tip l"><b>Pocket: inventory</b>My Inventory Management System. What is in stock, what moved, what needs reordering.</span></span>
 
@@ -302,7 +303,7 @@ a:focus-visible,.pin:focus-visible{outline:2px solid var(--brass);outline-offset
 <div class="wrap">
 <div class="tapei">
 <div><b>2</b><span>internships, Tata Motors and Tata Steel Mining</span></div>
-<div><b>3</b><span>projects I built on my own</span></div>
+<div><b>4</b><span>projects on GitHub, one built solo</span></div>
 <div><b>5</b><span>certificate providers</span></div>
 <div><b>1</b><span>fashion society, KZARSHION</span></div>
 </div>
@@ -331,6 +332,8 @@ a:focus-visible,.pin:focus-visible{outline:2px solid var(--brass);outline-offset
 <div class="bom fd" style="animation-delay:0.4s"><span class="mono">06</span><b>Business analytics</b><span class="mono">Coursera</span><span>Reading a business through its numbers</span></div>
 
 <div class="bom fd" style="animation-delay:0.48s"><span class="mono">07</span><b>Financial management and engineering economics</b><span class="mono">KIIT coursework</span><span>Costing, NPV, IRR and WACC</span></div>
+
+<div class="bom fd" style="animation-delay:0.56s"><span class="mono">08</span><b>Payment reconciliation</b><span class="mono">Self-taught, built solo</span><span>Matching gateway payouts to the bank, order by order</span></div>
 
 </div>
 </section>
@@ -409,15 +412,25 @@ a:focus-visible,.pin:focus-visible{outline:2px solid var(--brass);outline-offset
 <div class="wrap">
 <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 60px">
 <div style="display:flex;flex-direction:column;gap:20px"><p class="eyebrow" style="color:var(--ox2)">Swing tags</p><h2 class="h2">Things I have built</h2></div>
-<p class="lead" style="color:#3A2E29">Each project hangs on its own tag. Click one to open my GitHub.</p>
+<p class="lead" style="color:#3A2E29">Each project hangs on its own tag. Click one to see the code. The live demo of Settlement Check is <a href="https://natasha2308.github.io/payment-reconciliation/" style="color:var(--ox2)">here</a>.</p>
 </div>
 <div class="tags">
 
-<a class="tw big" href="https://github.com/natasha2308">
+<a class="tw big" href="https://github.com/natasha2308/payment-reconciliation">
 <div class="tag">
 <span class="eyebrow" style="color:var(--ox2)">Style 01</span>
+<h3>Settlement Check</h3>
+<p>Built solo. Online orders are paid out by the gateway in batches, and money goes missing along the way. This matches every order to the bank statement and shows what was never paid, what came in short and what was over-charged. It runs in the browser, so you can try it with your own files.</p>
+<div class="bar"></div>
+<span class="more">See the code →</span>
+</div>
+</a>
+
+<a class="tw big" href="https://github.com/natasha2308">
+<div class="tag">
+<span class="eyebrow" style="color:var(--ox2)">Style 02</span>
 <h3>Inventory Management System</h3>
-<p>A project I built on my own. It keeps track of stock so you always know what you have and what is running low.</p>
+<p>A team project where I designed the front end. It keeps track of stock so you always know what you have and what is running low.</p>
 <div class="bar"></div>
 <span class="more">Visit GitHub →</span>
 </div>
@@ -425,9 +438,9 @@ a:focus-visible,.pin:focus-visible{outline:2px solid var(--brass);outline-offset
 
 <a class="tw big" href="https://github.com/natasha2308">
 <div class="tag">
-<span class="eyebrow" style="color:var(--ox2)">Style 02</span>
+<span class="eyebrow" style="color:var(--ox2)">Style 03</span>
 <h3>Client Onboarding and Requirements Tracker</h3>
-<p>A project I built on my own. One place for a new client and everything they asked for.</p>
+<p>A team project where I designed the front end. One place for a new client and everything they asked for.</p>
 <div class="bar"></div>
 <span class="more">Visit GitHub →</span>
 </div>
@@ -435,9 +448,9 @@ a:focus-visible,.pin:focus-visible{outline:2px solid var(--brass);outline-offset
 
 <a class="tw sm" href="https://github.com/natasha2308">
 <div class="tag">
-<span class="eyebrow" style="color:var(--ox2)">Style 03</span>
+<span class="eyebrow" style="color:var(--ox2)">Style 04</span>
 <h3>Personalised AI Tutoring Assistant</h3>
-<p>A project I built on my own.</p>
+<p>A team project where I designed the front end.</p>
 <div class="bar"></div>
 <span class="more">Visit GitHub →</span>
 </div>
@@ -445,11 +458,11 @@ a:focus-visible,.pin:focus-visible{outline:2px solid var(--brass);outline-offset
 
 <a class="tw sm" href="https://www.linkedin.com/in/natasha-bag-6038292a6">
 <div class="tag">
-<span class="eyebrow" style="color:var(--ox2)">Style 04</span>
+<span class="eyebrow" style="color:var(--ox2)">Style 05</span>
 <h3>Certificates</h3>
 <p>Scaler, freeCodeCamp, IBM, Coursera and Cursa. The full list is on my LinkedIn.</p>
 <div class="bar"></div>
-<span class="more">Visit GitHub →</span>
+<span class="more">View on LinkedIn →</span>
 </div>
 </a>
 
